@@ -29,6 +29,9 @@
     });
   }
 
+  // 첫 화면의 테마 상태와 버튼 설명을 맞춥니다(라이트일 때는 별도 표시 없음).
+  paintTheme(isDark(), false);
+
   /* ── 홈: 카테고리 필터 ────────────────────── */
   var filterGroup = document.querySelector('[data-filter-group]');
 
