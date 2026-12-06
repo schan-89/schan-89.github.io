@@ -192,6 +192,13 @@
 
   input.addEventListener('input', render);
 
+  // 첫 검색이 느리지 않도록 한가할 때 미리 불러옵니다.
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(loadIndex, { timeout: 4000 });
+  } else {
+    window.setTimeout(loadIndex, 2500);
+  }
+
   document.addEventListener('keydown', function (event) {
     var typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) ||
       document.activeElement.isContentEditable;
