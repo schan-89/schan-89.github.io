@@ -1,0 +1,15 @@
+{%- comment -%}
+  <head>에 추가로 넣을 코드 자리입니다.
+  아래 설정값은 _config.yml 에서 채웁니다. 비어 있으면 아무것도 출력되지 않습니다.
+{%- endcomment -%}
+{%- if site.google_site_verification and site.google_site_verification != "" %}
+<meta name="google-site-verification" content="{{ site.google_site_verification }}">
+{%- endif %}
+{%- if site.naver_site_verification and site.naver_site_verification != "" %}
+<meta name="naver-site-verification" content="{{ site.naver_site_verification }}">
+{%- endif %}
+{%- comment -%} ── Google AdSense: _config.yml 의 adsense.client 를 채우면 자동 삽입 ── {%- endcomment -%}
+{%- if site.adsense.client and site.adsense.client != "" %}
+<meta name="google-adsense-account" content="{{ site.adsense.client }}">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ site.adsense.client }}" crossorigin="anonymous"></script>
+{%- endif %}

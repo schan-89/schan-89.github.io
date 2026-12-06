@@ -1,0 +1,31 @@
+---
+layout: default
+---
+<section class="hero">
+  <p class="hero-eyebrow">{{ site.tagline }}</p>
+  <h1 class="hero-title">{{ site.title }}</h1>
+  <p class="hero-desc">{{ site.description }}</p>
+  <div class="hero-links">
+    <a class="btn" href="{{ '/about/' | relative_url }}">블로그 소개</a>
+    <a class="btn btn-ghost" href="{{ '/categories/' | relative_url }}">카테고리 보기</a>
+  </div>
+</section>
+
+<section class="filter-bar" aria-label="카테고리로 걸러 보기">
+  <div class="chips" data-filter-group>
+    <button class="chip is-active" type="button" data-filter="all">전체 <span class="chip-count">{{ site.posts | size }}</span></button>
+    {%- for cat in site.data.categories %}
+    {%- assign cat_posts = site.categories[cat.name] %}
+    {%- if cat_posts %}
+    <button class="chip" type="button" data-filter="{{ cat.name | escape }}">{{ cat.emoji }} {{ cat.name }} <span class="chip-count">{{ cat_posts | size }}</span></button>
+    {%- endif %}
+    {%- endfor %}
+  </div>
+</section>
+
+<div class="post-list" data-post-list>
+  {%- for post in site.posts %}
+  {% include post-card.html post=post %}
+  {%- endfor %}
+</div>
+<p class="empty-state" data-empty-state hidden>이 카테고리에는 아직 글이 없습니다.</p>

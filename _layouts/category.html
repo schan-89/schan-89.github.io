@@ -1,0 +1,23 @@
+---
+layout: default
+---
+{%- assign cat = site.data.categories | where: "name", page.category_name | first %}
+{%- assign cat_posts = site.categories[page.category_name] %}
+<header class="page-header">
+  <p class="eyebrow">카테고리</p>
+  <h1 class="page-title">{{ cat.emoji }} {{ page.title }}</h1>
+  <p class="page-desc">{{ page.description | default: cat.description }}</p>
+  <p class="page-count">글 {{ cat_posts | size }}편</p>
+</header>
+
+<div class="post-list">
+  {%- for post in cat_posts %}
+  {% include post-card.html post=post %}
+  {%- endfor %}
+</div>
+
+{%- if cat_posts.size == 0 %}
+<p class="empty-state">아직 이 카테고리에 글이 없습니다.</p>
+{%- endif %}
+
+<p class="back-link-wrap"><a class="back-link" href="{{ '/categories/' | relative_url }}">← 전체 카테고리</a></p>

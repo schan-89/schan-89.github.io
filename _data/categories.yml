@@ -1,0 +1,16 @@
+# 카테고리 목록. 글이 있는 카테고리만 홈/카테고리 페이지에 자동으로 나타납니다.
+# name 값은 글 머리말의 categories와 정확히 같아야 합니다.
+- name: 육아·출산
+  slug: parenting
+  emoji: "🍼"
+  description: 출산 준비, 아기 용품, 육아 기록
+
+- name: 생활가전·살림
+  slug: home
+  emoji: "🧺"
+  description: 직접 써 본 생활가전과 살림 도구
+
+- name: 일상·기록
+  slug: daily
+  emoji: "🌿"
+  description: 평범한 날들의 기록

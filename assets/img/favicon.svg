@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="써핫의 블로그">
+  <rect width="64" height="64" rx="14" fill="#2f7d5d"/>
+  <path d="M32 50V31" stroke="#f4fbf7" stroke-width="4" stroke-linecap="round"/>
+  <path d="M32 34c0-8 6.2-14.5 14-14.5C46 27.5 39.8 34 32 34Z" fill="#f4fbf7"/>
+  <path d="M32 40c0-6.6-5.1-12-11.4-12C20.6 34.6 25.7 40 32 40Z" fill="#bfe6d3"/>
+</svg>

@@ -1,0 +1,65 @@
+---
+layout: default
+---
+{%- assign char_count = page.content | strip_html | size %}
+{%- assign minutes = char_count | divided_by: 500 | plus: 1 %}
+<article class="post">
+  <header class="post-header">
+    <nav class="breadcrumbs" aria-label="위치">
+      <a href="{{ '/' | relative_url }}">홈</a>
+      {%- for c in page.categories %}
+      {%- assign cat = site.data.categories | where: "name", c | first %}
+      <span class="sep" aria-hidden="true">›</span>
+      {%- if cat %}
+      <a href="{{ '/category/' | append: cat.slug | append: '/' | relative_url }}">{{ c }}</a>
+      {%- else %}
+      <span>{{ c }}</span>
+      {%- endif %}
+      {%- endfor %}
+    </nav>
+
+    <h1 class="post-title">{{ page.title }}</h1>
+
+    <div class="post-meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y년 %-m월 %-d일" }}</time>
+      <span class="dot" aria-hidden="true">·</span>
+      <span>{{ minutes }}분 읽기</span>
+      {%- if page.tags.size > 0 %}
+      <span class="dot" aria-hidden="true">·</span>
+      <span class="post-meta-tags">
+        {%- for tag in page.tags %}<a class="tag" href="{{ '/tags/' | relative_url }}#tag-{{ tag | url_encode }}">#{{ tag }}</a>{% endfor %}
+      </span>
+      {%- endif %}
+    </div>
+  </header>
+
+  <div class="post-content">
+    {{ content }}
+  </div>
+
+  {% include ad-slot.html %}
+
+  <footer class="post-footer">
+    <div class="post-tags">
+      {%- for tag in page.tags %}<a class="tag" href="{{ '/tags/' | relative_url }}#tag-{{ tag | url_encode }}">#{{ tag }}</a>{% endfor %}
+    </div>
+    <a class="back-link" href="{{ '/' | relative_url }}">← 글 목록으로</a>
+  </footer>
+
+  {%- if page.previous or page.next %}
+  <nav class="post-nav" aria-label="다른 글">
+    {%- if page.next %}
+    <a class="post-nav-item" href="{{ page.next.url | relative_url }}">
+      <span class="post-nav-label">다음 글</span>
+      <span class="post-nav-title">{{ page.next.title }}</span>
+    </a>
+    {%- endif %}
+    {%- if page.previous %}
+    <a class="post-nav-item post-nav-next" href="{{ page.previous.url | relative_url }}">
+      <span class="post-nav-label">이전 글</span>
+      <span class="post-nav-title">{{ page.previous.title }}</span>
+    </a>
+    {%- endif %}
+  </nav>
+  {%- endif %}
+</article>

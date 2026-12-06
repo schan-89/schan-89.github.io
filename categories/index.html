@@ -1,0 +1,30 @@
+---
+layout: page
+title: 카테고리
+description: 주제별로 글을 모아 봅니다.
+permalink: /categories/
+eyebrow: CATEGORIES
+---
+<div class="category-grid">
+  {%- for cat in site.data.categories %}
+  {%- assign cat_posts = site.categories[cat.name] %}
+  <a class="category-card" href="{{ '/category/' | append: cat.slug | append: '/' | relative_url }}">
+    <span class="category-emoji" aria-hidden="true">{{ cat.emoji }}</span>
+    <h2 class="category-name">{{ cat.name }}</h2>
+    <p class="category-desc">{{ cat.description }}</p>
+    <span class="category-count">글 {{ cat_posts | size }}편</span>
+  </a>
+  {%- endfor %}
+</div>
+
+<h2 class="section-title">태그</h2>
+{%- if site.tags.size > 0 %}
+<div class="tag-cloud">
+  {%- assign sorted_tags = site.tags | sort %}
+  {%- for tag in sorted_tags %}
+  <a class="tag" href="{{ '/tags/' | relative_url }}#tag-{{ tag[0] | url_encode }}">#{{ tag[0] }} <span class="tag-count">{{ tag[1] | size }}</span></a>
+  {%- endfor %}
+</div>
+{%- else %}
+<p class="empty-state">아직 태그가 없습니다.</p>
+{%- endif %}

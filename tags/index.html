@@ -1,0 +1,28 @@
+---
+layout: page
+title: 태그
+description: 태그로 글을 모아 봅니다.
+permalink: /tags/
+eyebrow: TAGS
+---
+{%- assign sorted_tags = site.tags | sort %}
+{%- if sorted_tags.size > 0 %}
+<div class="tag-cloud">
+  {%- for tag in sorted_tags %}
+  <a class="tag" href="#tag-{{ tag[0] | url_encode }}">#{{ tag[0] }} <span class="tag-count">{{ tag[1] | size }}</span></a>
+  {%- endfor %}
+</div>
+
+{%- for tag in sorted_tags %}
+<section class="tag-section" id="tag-{{ tag[0] | url_encode }}">
+  <h2 class="tag-heading">#{{ tag[0] }} <span class="tag-count">{{ tag[1] | size }}</span></h2>
+  <div class="post-list">
+    {%- for post in tag[1] %}
+    {% include post-card.html post=post %}
+    {%- endfor %}
+  </div>
+</section>
+{%- endfor %}
+{%- else %}
+<p class="empty-state">아직 태그가 없습니다.</p>
+{%- endif %}
