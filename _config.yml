@@ -52,7 +52,9 @@ defaults:
 
 # ── 검색엔진·광고 설정 슬롯 ─────────────────────────────────────
 # 값을 채우면 해당 메타태그·스크립트가 자동으로 <head>에 들어갑니다.
-google_site_verification: ""      # Search Console 인증 코드
+# 구글 서치콘솔 인증 코드는 아래 두 줄의 주석을 풀고 넣으세요.
+# webmaster_verifications:
+#   google: "인증코드"
 naver_site_verification: ""       # 네이버 서치어드바이저 인증 코드
 
 adsense:

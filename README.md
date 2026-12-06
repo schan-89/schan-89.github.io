@@ -157,7 +157,7 @@ google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0
 
 ## 검색엔진 등록
 
-- **구글 서치콘솔**: `_config.yml` 의 `google_site_verification` 에 인증 코드를 넣고, 사이트맵 `https://schan-89.github.io/sitemap.xml` 을 제출합니다.
+- **구글 서치콘솔**: `_config.yml` 에서 `# webmaster_verifications:` 두 줄의 주석을 풀고 `google:` 에 인증 코드를 넣습니다. 사이트맵 `https://schan-89.github.io/sitemap.xml` 을 제출합니다.
 - **네이버 서치어드바이저**: `naver_site_verification` 에 인증 코드를 넣고 사이트맵을 제출합니다.
 - `robots.txt` 는 사이트맵 주소를 자동으로 가리킵니다.
 
