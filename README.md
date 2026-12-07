@@ -1,6 +1,6 @@
 # 작은숲의 블로그
 
-출산·육아, 생활가전·살림, 일상 기록을 남기는 개인 블로그입니다.
+지원금·세금·특허·상표 같은 실무 행정 정보를 공식 자료로 확인해 정리하는 블로그입니다.
 GitHub Pages + Jekyll로 돌아가고, 글은 마크다운 파일 하나로 쌓입니다.
 
 - 주소: https://schan-89.github.io/
@@ -11,17 +11,17 @@ GitHub Pages + Jekyll로 돌아가고, 글은 마크다운 파일 하나로 쌓�
 ## 글 쓰는 법 (가장 자주 하는 일)
 
 1. `_posts/` 폴더에 파일을 만듭니다. 파일 이름은 **`YYYY-MM-DD-영문슬러그.md`** 형식입니다.
-   - 예: `_posts/2026-12-10-기저귀갈이대-한달-후기.md` → 주소는 `/2026/12/10/기저귀갈이대-한달-후기/`
-   - 파일 이름을 영문으로 쓰면 주소도 영문이 되어 공유하기 편합니다. 예: `2026-12-10-diaper-changing-table-review.md`
+   - 예: `_posts/2026-12-10-특허-연차료-납부.md` → 주소는 `/2026/12/10/특허-연차료-납부/`
+   - 파일 이름을 영문으로 쓰면 주소도 영문이 되어 공유하기 편합니다. 예: `2026-12-10-patent-annual-fee.md`
 2. 파일 맨 위에 머리말(front matter)을 적습니다.
 
 ```yaml
 ---
-title: "기저귀갈이대 한 달 써 본 후기"
+title: "특허 연차료 납부 기한과 가산금 (2026년 12월 기준)"
 date: 2026-12-10 21:30:00 +0900
-categories: [육아·출산]
-tags: [기저귀갈이대, 육아용품, 후기]
-description: 검색 결과와 공유 카드에 나오는 한두 문장 요약입니다.
+categories: [특허·상표·행정]
+tags: [특허 연차료, 연차등록료, 특허로]
+description: 검색 결과와 공유 카드에 나오는 한두 문장 요약입니다. 보통 결론과 기준일을 넣습니다.
 ---
 ```
 
@@ -36,7 +36,7 @@ description: 검색 결과와 공유 카드에 나오는 한두 문장 요약입
 
 ```bash
 git add .
-git commit -m "글: 기저귀갈이대 한 달 후기"
+git commit -m "글: 특허 연차료 납부 기한과 가산금"
 git push
 ```
 
@@ -45,23 +45,28 @@ git push
 ### 사진 넣기
 - 사진은 `assets/img/` 에 넣습니다.
 - 올리기 전에 긴 쪽 1,200~1,600px로 줄이고, JPEG 품질 80 정도로 압축합니다(장당 200~300KB 권장).
-- 파일 이름은 영문·숫자·하이픈으로: `assets/img/diaper-table-01.jpg`
-- 본문에는 `![기저귀갈이대 설치 모습](/assets/img/diaper-table-01.jpg)` 처럼 씁니다.
+- 파일 이름은 영문·숫자·하이픈으로: `assets/img/patent-fee-01.jpg`
+- 본문에는 `![특허보관함 조회 화면](/assets/img/patent-fee-01.jpg)` 처럼 씁니다.
 - 사진 아래 설명을 붙이려면:
 
 ```html
 <figure>
-  <img src="/assets/img/diaper-table-01.jpg" alt="기저귀갈이대 설치 모습">
-  <figcaption>설치한 첫날 모습</figcaption>
+  <img src="/assets/img/patent-fee-01.jpg" alt="특허보관함에서 납부할 연차와 마감일을 조회한 화면">
+  <figcaption>특허로 특허보관함에서 확인한 납부 예정 연차</figcaption>
 </figure>
 ```
 
-### 협찬·광고 글일 때
+### 제휴·광고 글일 때
 본문 맨 앞에 한 줄을 넣습니다.
 
 ```markdown
-> 이 글은 ○○로부터 제품을 제공받아 작성했습니다. 대가의 유무와 관계없이 사용감은 그대로 적었습니다.
+> 이 글은 ○○의 제안으로 작성했고, 원고료를 받았습니다. 대가의 유무와 관계없이 확인한 내용은 그대로 적었습니다.
 ```
+
+### 정보 글을 쓸 때
+- 글마다 **기준일**을 적습니다. 예: "2026년 12월 7일 기준"
+- 근거는 **공식 사이트 원문**으로 확인하고, 본문 끝에 출처 링크를 모아 둡니다.
+- 금액·기한이 바뀌면 글 상단에 바뀐 날짜와 내용을 적습니다.
 
 ---
 
@@ -86,26 +91,35 @@ git push
 
 ---
 
+## 현재 카테고리
+
+| 이름 | slug | 주소 |
+| --- | --- | --- |
+| 지원금·복지 | subsidy | `/category/subsidy/` |
+| 세금·연말정산 | tax | `/category/tax/` |
+| 특허·상표·행정 | ip | `/category/ip/` |
+| 블로그 안내 | blog | `/category/blog/` |
+
 ## 새 카테고리 만들기
 
 1. `_data/categories.yml` 에 항목을 추가합니다.
 
 ```yaml
-- name: 자동차·이동
-  slug: car
-  emoji: "🚗"
-  description: 차와 이동에 관한 기록
+- name: 회사·노무
+  slug: labor
+  emoji: "🏢"
+  description: 근로계약과 회사 실무
 ```
 
-2. `category/car.md` 파일을 같은 형식으로 만듭니다.
+2. `category/labor.md` 파일을 같은 형식으로 만듭니다.
 
 ```yaml
 ---
 layout: category
-title: 자동차·이동
-category_name: 자동차·이동
-description: 차와 이동에 관한 기록
-permalink: /category/car/
+title: 회사·노무
+category_name: 회사·노무
+description: 근로계약과 회사 실무
+permalink: /category/labor/
 ---
 ```
 

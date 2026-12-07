@@ -1,16 +1,21 @@
 # 카테고리 목록. 글이 있는 카테고리만 홈/카테고리 페이지에 자동으로 나타납니다.
 # name 값은 글 머리말의 categories와 정확히 같아야 합니다.
-- name: 육아·출산
-  slug: parenting
-  emoji: "🍼"
-  description: 출산 준비, 아기 용품, 육아 기록
+- name: 지원금·복지
+  slug: subsidy
+  emoji: "🧾"
+  description: 정부 지원금과 복지 제도, 신청 기간과 방법
 
-- name: 생활가전·살림
-  slug: home
-  emoji: "🧺"
-  description: 직접 써 본 생활가전과 살림 도구
+- name: 세금·연말정산
+  slug: tax
+  emoji: "🧮"
+  description: 연말정산, 종합소득세, 세금 일정과 계산
 
-- name: 일상·기록
-  slug: daily
-  emoji: "🌿"
-  description: 평범한 날들의 기록
+- name: 특허·상표·행정
+  slug: ip
+  emoji: "📑"
+  description: 특허·상표 절차와 비용, 회사 실무 행정
+
+- name: 블로그 안내
+  slug: blog
+  emoji: "🌲"
+  description: 이 블로그가 다루는 것과 쓰는 원칙
