@@ -97,7 +97,7 @@ description: "연금저축·IRP 넣고 계신 분들, 연금저축 연 600만원
 
 기준일: 2026년 12월 11일
 
-- 국가법령정보센터, 소득세법 제59조의3(연금계좌세액공제): https://law.go.kr/lsLinkCommonInfo.do%3FlsJoLnkSeq=1021863203&chrClsCd=&ancYnChk=
+- 국가법령정보센터, 소득세법 제59조의3(연금계좌세액공제): https://law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1021863203
 - 국세청, 연금계좌 세액공제 안내: https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7875&mi=6449
 
 ## 자기 판단

@@ -115,6 +115,6 @@ description: "2026년 청년도약계좌 신규가입은 2025년 12월 31일로 
 - 금융위원회, 「청년미래적금 2차 가입기간 운영, 10월 7일부터 16일까지 가입신청」 — 2차 모집 일정(신청 10.7~10.16, 심사 10.19~11.13, 계좌개설 11.16~11.27), 청년미래적금 조건(3년 만기, 월 최대 50만원, 기여금 6% 또는 12%), 청년도약계좌 가입자 갈아타기 기회: https://www.fsc.go.kr/edu/news/87958?srchCtgry=&curPage=&srchKey=&srchText=
 - 금융위원회 보도자료, 「청년미래적금 2차 가입신청 시작」 — 가입 연령, 소득 기준, 갈아타기 안내: https://fsc.go.kr/no010101/87820?srchCtgry=&curPage=1&srchKey=sj&srchText=%EC%B2%AD%EB%85%84%EB%AF%B8%EB%9E%98&srchBeginDt=&srchEndDt=
 - 취급기관 상품설명서, 「우리 청년도약계좌」 상품설명서 — 가입 요건(만 19~34세, 총급여 7,500만원 이하, 종합소득 6,300만원 이하, 가구 중위소득 250% 이하), 소득 구간별 정부기여금 지급비율, 만기해지 시 기여금 지급: https://spot.wooribank.com/pot/pot/mall/comm/download.jsp?PLM_BIZ_DSCD=01&PLM_ANX_SAVE_FILE_NM=PLM_P010002512_DA001_20260622080836000802.pdf&PLM_ATFL_NM=「우리 청년도약계좌」 상품설명서.pdf
-- 서민금융진흥원 청년도약계좌 상품 안내 인용 정리 — 운영 종료 상품, 신규 가입 2025년 12월 31일까지 운영 후 중단, 조세특례제한법 제91조의22 비과세 일몰 근거: https://econbasis.com/youth-leap-account/
+- 서민금융진흥원, 「청년도약계좌 상품 안내」 — 운영 종료 상품, 조세특례제한법 비과세 일몰로 신규 가입 중단(신규 가입 2025년 12월 31일까지 운영): https://www.kinfa.or.kr/financialProduct/youthLeapAccount.do
 
 기준일: 2026년 12월 11일. 이 글은 제도를 정리한 안내이며, 최종 가입·유지·해지 여부는 서민금융진흥원과 가입한 취급기관의 확인이 기준입니다.
