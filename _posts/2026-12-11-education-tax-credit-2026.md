@@ -106,6 +106,8 @@ description: "2026년 귀속 연말정산 교육비 세액공제는 낸 교육�
 
 ## 관련 글
 
+- [2026 연말정산 보험료 세액공제｜100만원까지 12%, 최대 12만원](/2026/12/13/insurance-tax-credit-2026/)
+
 - [2026 연말정산 주택담보대출 이자 소득공제 — 1주택 세대주, 연 최대 2,000만원](https://schan-89.github.io/2026/12/11/mortgage-interest-deduction-2026/)
 - [2026년 귀속 연말정산 부양가족 공제](https://schan-89.github.io/2026/12/11/dependent-deduction-2026/)
 - [2026 연말정산 출산·의료비 세액공제](https://schan-89.github.io/2026/12/11/year-end-tax-birth-medical-2026/)

@@ -101,6 +101,8 @@ description: "처음 특허 출원하시는 분들, 전자출원료 4만 6천원
 
 ## 관련 글
 
+- [2026 디자인등록 비용｜일부심사 12만원, 심사등록 16만9천원](/2026/12/13/design-registration-cost-2026/)
+
 - [특허 연차료 납부 기한·가산금·회복 방법 (2026년 12월 기준)](https://schan-89.github.io/2026/12/07/patent-annual-fee/)
 - [상표 등록 비용 총정리 — 출원료 46,000원부터 갱신료 300,000원까지 (2026년 12월 기준)](https://schan-89.github.io/2026/12/11/trademark-registration-cost-guide-2026/)
 
