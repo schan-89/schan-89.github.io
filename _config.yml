@@ -58,5 +58,5 @@ webmaster_verifications:
 naver_site_verification: "3b280a8e5101f3c0f199161559501589af293bc9"   # 네이버 서치어드바이저 인증 코드
 
 adsense:
-  client: ""                      # 애드센스 승인 후: "ca-pub-1234567890123456"
+  client: "ca-pub-7555710402195478"   # 애드센스 게시자 ID (사이트 소유권 확인용 코드 삽입)
   slot_article: ""                # 본문 하단 광고 단위 ID: "1234567890"
