@@ -101,7 +101,7 @@ description: "월세 내는 무주택 세대주분들, 총급여 8,000만원 이
 - [2026 연말정산 부양가족 인적공제｜1명당 150만원, 소득 100만원 이하](/2026/12/11/dependent-deduction-2026/)
 - [2026 주택청약 소득공제｜연 300만원의 40%, 최대 120만원](/2026/12/11/housing-subscription-deduction-2026/)
 
-## 출처
+## 출처와 기준일
 
 - [조세특례제한법 제95조의2 월세액에 대한 세액공제](https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1034037901) — 국가법령정보센터, 기준일 2026년 12월 11일 확인
 - [조세특례제한법 시행령 제95조 월세 세액공제](https://law.go.kr/LSW//lsLinkCommonInfo.do?lspttninfSeq=129152&chrClsCd=010202) — 국가법령정보센터, 기준일 2026년 12월 11일 확인

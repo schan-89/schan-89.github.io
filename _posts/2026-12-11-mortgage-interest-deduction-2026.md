@@ -93,11 +93,11 @@ description: "집 사면서 대출받으신 1주택 세대주분들, 기준시�
 
 ## 관련 글
 
-- [2026 연말정산 교육비 세액공제 — 본인 한도 없음, 자녀 1명당 연 300만원·대학생 900만원](https://schan-89.github.io/2026/12/11/education-tax-credit-2026/)
-- [2026 연말정산 월세 세액공제 — 총급여 8천만원 이하 무주택 세대주, 연 1,000만원 한도 최대 170만원](https://schan-89.github.io/2026/12/11/monthly-rent-tax-credit-2026/)
-- [2026년 귀속 연말정산 주택청약 소득공제](https://schan-89.github.io/2026/12/11/housing-subscription-deduction-2026/)
+- [2026 교육비 세액공제 15%｜초·중·고 300만원·대학생 900만원 한도](/2026/12/11/education-tax-credit-2026/)
+- [2026 무주택 세대주 월세 세액공제｜연 1,000만원 한도 15~17%](/2026/12/11/monthly-rent-tax-credit-2026/)
+- [2026 주택청약 소득공제｜연 300만원의 40%, 최대 120만원](/2026/12/11/housing-subscription-deduction-2026/)
 
-## 출처
+## 출처와 기준일
 
 - [소득세법 제52조 특별소득공제](https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1031985763) — 국가법령정보센터, 기준일 2026년 12월 11일 확인
 - [국세청 연말정산 안내 — 장기주택저당차입금 이자상환액 소득공제](https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=239020) — 국세청, 기준일 2026년 12월 11일 확인
