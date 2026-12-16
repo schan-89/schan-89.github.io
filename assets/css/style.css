@@ -1149,6 +1149,14 @@ body.search-open { overflow: hidden; }
 .bcalc-tables tfoot td { font-weight: 700; background: var(--surface-soft); }
 .bcalc-foot { margin: .5rem 0 0; font-size: .86rem; color: var(--text-soft); }
 .bcalc-note { font-size: .86rem; color: var(--muted); }
+.bcalc-sub {
+  margin: 1.5rem 0 .2rem;
+  font-size: .95rem;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  color: var(--text);
+}
+.bcalc-card > .bcalc-sub:first-of-type { margin-top: 0; }
 
 /* ── 홈 무료 도구 배너 ───────────────────────── */
 .tool-banner { margin: 0 0 1.6rem; }

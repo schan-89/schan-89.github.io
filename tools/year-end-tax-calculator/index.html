@@ -1,0 +1,496 @@
+---
+layout: page
+title: "2026 연말정산 모의 계산기 — 4대보험·소득공제·세액공제 한 번에"
+description: "2026년 귀속(2027년 1월 정산) 기준으로 총급여를 넣으면 4대보험 요율별 공제액과 근로소득공제, 신용카드·연금저축·월세·의료비·교육비·기부금 공제를 계산해 예상 결정세액까지 보여 드립니다. 요율과 공제액은 직접 고칠 수 있어요."
+permalink: /tools/year-end-tax-calculator/
+eyebrow: 무료 계산기
+main_class: container
+---
+<div class="bcalc">
+<p class="bcalc-lead">연말정산은 순서가 정해져 있어요. 총급여에서 근로소득공제와 4대보험료를 빼고, 카드·연금저축·월세 같은 소득공제를 빼서 과세표준을 만든 다음, 거기에 세율을 곱해 산출세액을 내고 마지막으로 세액공제를 뺍니다. 여기서는 그 순서를 그대로 따라가며 <strong>2026년 귀속(2027년 1~2월 정산)</strong> 기준으로 예상 세액을 계산해요. 총급여만 넣어도 4대보험 요율별 공제액이 자동으로 잡히고, 요율은 급여명세서에 맞게 직접 고칠 수 있습니다.</p>
+<div class="bcalc-flag"><span>기준일 2026-12-17</span><span>2026년 귀속 · 2027년 1~2월 정산 기준</span><span>모의 계산이며 실제 세액은 회사 정산·간소화 자료가 기준이에요</span></div>
+
+<section class="bcalc-card" aria-label="계산 조건 입력">
+<h3 class="bcalc-sub">1. 총급여와 4대보험 요율</h3>
+<div class="bcalc-grid">
+<div class="bcalc-field">
+<label for="ye-gross">총급여(연, 만원)</label>
+<input type="number" id="ye-gross" value="5000" min="0" max="100000" step="100" inputmode="numeric">
+<p class="bcalc-hint">원천징수영수증의 총급여액이에요. 계약 연봉이 아니라 비과세(식대 등)를 뺀 금액이라 조금 다를 수 있어요.</p>
+</div>
+<div class="bcalc-field">
+<label for="ye-people">기본공제 인원(본인 포함)</label>
+<input type="number" id="ye-people" value="3" min="1" max="10" step="1" inputmode="numeric">
+<p class="bcalc-hint">본인·배우자·부양가족 중 소득 요건(소득금액 100만원 이하, 근로소득만 있으면 총급여 500만원 이하)을 채운 사람 수예요. 1명당 150만원.</p>
+</div>
+<div class="bcalc-field">
+<label for="ye-np">국민연금 요율(근로자, %)</label>
+<input type="number" id="ye-np" value="4.75" min="0" max="10" step="0.01" inputmode="decimal">
+<p class="bcalc-hint">2026년 총 요율 9.5%의 절반이에요. 2027년부터 매년 0.5%p씩 올라요.</p>
+</div>
+<div class="bcalc-field">
+<label for="ye-hi">건강보험 요율(근로자, %)</label>
+<input type="number" id="ye-hi" value="3.595" min="0" max="10" step="0.001" inputmode="decimal">
+<p class="bcalc-hint">2026년 총 요율 7.19%의 절반이에요.</p>
+</div>
+<div class="bcalc-field">
+<label for="ye-ltc">장기요양 요율(건강보험료의 %)</label>
+<input type="number" id="ye-ltc" value="13.14" min="0" max="30" step="0.01" inputmode="decimal">
+<p class="bcalc-hint">장기요양보험료는 건강보험료에 13.14%를 곱해요(보수 대비 0.9448%).</p>
+</div>
+<div class="bcalc-field">
+<label for="ye-ei">고용보험 요율(근로자, %)</label>
+<input type="number" id="ye-ei" value="0.9" min="0" max="5" step="0.01" inputmode="decimal">
+<p class="bcalc-hint">근로자는 실업급여 몫 0.9%만 부담해요. 고용안정·직업능력개발분은 회사가 내요.</p>
+</div>
+</div>
+<div class="bcalc-checks">
+<label><input type="checkbox" id="ye-np-cap" checked><span>국민연금 기준소득월액 상한(659만원) 적용 — 2026.7.1~2027.6.30</span></label>
+<label><input type="checkbox" id="ye-prepaid-toggle"><span>회사에서 떼간 소득세를 알고 있어요(환급·추납 계산)</span></label>
+</div>
+<div class="bcalc-grid" id="ye-prepaid-wrap" style="margin-top:.9rem; display:none">
+<div class="bcalc-field">
+<label for="ye-prepaid">2026년 기납부 소득세(연, 만원)</label>
+<input type="number" id="ye-prepaid" value="0" min="0" max="100000" step="1" inputmode="numeric">
+<p class="bcalc-hint">원천징수영수증의 '기납부세액(소득세)'이에요. 지방소득세는 결정세액의 10%로 따로 계산해요.</p>
+</div>
+</div>
+
+<h3 class="bcalc-sub">2. 부양가족 추가공제와 자녀</h3>
+<div class="bcalc-grid">
+<div class="bcalc-field">
+<label for="ye-seniors">70세 이상 부양가족(명)</label>
+<input type="number" id="ye-seniors" value="0" min="0" max="10" step="1" inputmode="numeric">
+<p class="bcalc-hint">기본공제 대상자 중 70세 이상이면 1명당 100만원을 더 빼요.</p>
+</div>
+<div class="bcalc-field">
+<label for="ye-disabled">장애인 부양가족(명)</label>
+<input type="number" id="ye-disabled" value="0" min="0" max="10" step="1" inputmode="numeric">
+<p class="bcalc-hint">기본공제 대상자 중 장애인이면 1명당 200만원을 더 빼요.</p>
+</div>
+<div class="bcalc-field">
+<label for="ye-kids">자녀세액공제 대상 자녀(명)</label>
+<input type="number" id="ye-kids" value="1" min="0" max="10" step="1" inputmode="numeric">
+<p class="bcalc-hint">2026년 귀속은 9세 이상(2017년생은 13세가 될 때까지 제외) 자녀예요. 1명 25만·2명 55만·3명 이상 55만+(1명당 40만)원.</p>
+</div>
+<div class="bcalc-field">
+<label for="ye-birth">2026년에 태어난·입양한 자녀</label>
+<select id="ye-birth">
+<option value="none" selected>없음</option>
+<option value="first">첫째 (30만원)</option>
+<option value="second">둘째 (50만원)</option>
+<option value="third">셋째 이상 (70만원)</option>
+</select>
+<p class="bcalc-hint">2026년 출생·입양분까지 적용돼요. 2027년 1월 1일 이후 출생아부터는 이 공제가 없어져요.</p>
+</div>
+</div>
+
+<h3 class="bcalc-sub">3. 신용카드 등 사용금액(연, 만원)</h3>
+<div class="bcalc-grid">
+<div class="bcalc-field">
+<label for="ye-card-s">신용카드</label>
+<input type="number" id="ye-card-s" value="1800" min="0" max="100000" step="10" inputmode="numeric">
+<p class="bcalc-hint">공제율 15%. 총급여의 25%를 넘은 부분부터 계산해요.</p>
+</div>
+<div class="bcalc-field">
+<label for="ye-card-d">체크카드·현금영수증</label>
+<input type="number" id="ye-card-d" value="600" min="0" max="100000" step="10" inputmode="numeric">
+<p class="bcalc-hint">공제율 30%.</p>
+</div>
+<div class="bcalc-field">
+<label for="ye-card-t">전통시장</label>
+<input type="number" id="ye-card-t" value="0" min="0" max="100000" step="10" inputmode="numeric">
+<p class="bcalc-hint">공제율 40%. 한도와 별도로 최대 200만원(총급여 7천만원 이하 300만원)이 더 붙어요.</p>
+</div>
+<div class="bcalc-field">
+<label for="ye-card-p">대중교통</label>
+<input type="number" id="ye-card-p" value="0" min="0" max="100000" step="10" inputmode="numeric">
+<p class="bcalc-hint">공제율 40%. 전통시장과 합쳐 추가한도가 적용돼요.</p>
+</div>
+<div class="bcalc-field">
+<label for="ye-card-c">도서·공연·미술관·체육시설</label>
+<input type="number" id="ye-card-c" value="0" min="0" max="100000" step="10" inputmode="numeric">
+<p class="bcalc-hint">공제율 30%. 총급여 7천만원을 넘으면 이 항목은 공제에서 빠져요.</p>
+</div>
+</div>
+
+<h3 class="bcalc-sub">4. 연금저축·IRP·월세(연, 만원)</h3>
+<div class="bcalc-grid">
+<div class="bcalc-field">
+<label for="ye-pension">연금저축 납입액</label>
+<input type="number" id="ye-pension" value="0" min="0" max="2000" step="10" inputmode="numeric">
+<p class="bcalc-hint">연 600만원까지 인정돼요. 12월 31일까지 입금이 끝나야 2026년분이에요.</p>
+</div>
+<div class="bcalc-field">
+<label for="ye-irp">IRP·퇴직연금(DC) 추가 납입액</label>
+<input type="number" id="ye-irp" value="0" min="0" max="2000" step="10" inputmode="numeric">
+<p class="bcalc-hint">연금저축과 합쳐 연 900만원까지 인정돼요. 회사가 넣은 DC 부담금은 빼고요.</p>
+</div>
+<div class="bcalc-field">
+<label for="ye-rent">월세(연, 만원)</label>
+<input type="number" id="ye-rent" value="0" min="0" max="5000" step="10" inputmode="numeric">
+<p class="bcalc-hint">총급여 8천만원 이하 무주택 세대주, 연 1,000만원 한도. 총급여 5,500만원 이하는 17%, 초과는 15%예요.</p>
+</div>
+</div>
+
+<h3 class="bcalc-sub">5. 의료비·교육비(연, 만원)</h3>
+<div class="bcalc-grid">
+<div class="bcalc-field">
+<label for="ye-med-general">일반 부양가족 의료비</label>
+<input type="number" id="ye-med-general" value="0" min="0" max="5000" step="10" inputmode="numeric">
+<p class="bcalc-hint">총급여의 3%를 넘은 금액부터, 연 700만원 한도로 15% 공제해요.</p>
+</div>
+<div class="bcalc-field">
+<label for="ye-med-special">본인·6세 이하·65세 이상·장애인 의료비</label>
+<input type="number" id="ye-med-special" value="0" min="0" max="5000" step="10" inputmode="numeric">
+<p class="bcalc-hint">700만원 한도가 없어요. 산후조리원비(출산 1회당 200만원)도 여기에 넣어요.</p>
+</div>
+<div class="bcalc-field">
+<label for="ye-med-inf">난임시술비</label>
+<input type="number" id="ye-med-inf" value="0" min="0" max="5000" step="10" inputmode="numeric">
+<p class="bcalc-hint">공제율 30%로 따로 계산해요.</p>
+</div>
+<div class="bcalc-field">
+<label for="ye-edu-minor">취학 전·초중고 교육비</label>
+<input type="number" id="ye-edu-minor" value="0" min="0" max="5000" step="10" inputmode="numeric">
+<p class="bcalc-hint">자녀 1명당 연 300만원까지 인정해요. 2026년부터 9세 미만·초2 이하 자녀의 예능학원·체육시설도 포함돼요.</p>
+</div>
+<div class="bcalc-field">
+<label for="ye-edu-minor-n">그 인원(명)</label>
+<input type="number" id="ye-edu-minor-n" value="0" min="0" max="10" step="1" inputmode="numeric">
+<p class="bcalc-hint">1명당 한도를 적용할 인원이에요.</p>
+</div>
+<div class="bcalc-field">
+<label for="ye-edu-college">대학생 교육비</label>
+<input type="number" id="ye-edu-college" value="0" min="0" max="5000" step="10" inputmode="numeric">
+<p class="bcalc-hint">자녀 1명당 연 900만원까지 인정해요.</p>
+</div>
+<div class="bcalc-field">
+<label for="ye-edu-college-n">그 인원(명)</label>
+<input type="number" id="ye-edu-college-n" value="0" min="0" max="10" step="1" inputmode="numeric">
+<p class="bcalc-hint">1명당 한도를 적용할 인원이에요.</p>
+</div>
+<div class="bcalc-field">
+<label for="ye-edu-self">본인 교육비</label>
+<input type="number" id="ye-edu-self" value="0" min="0" max="5000" step="10" inputmode="numeric">
+<p class="bcalc-hint">본인 학원·대학·직업능력개발 훈련비는 한도 없이 15% 공제해요.</p>
+</div>
+</div>
+
+<h3 class="bcalc-sub">6. 기부금·보장성보험료(연, 만원)</h3>
+<div class="bcalc-grid">
+<div class="bcalc-field">
+<label for="ye-donation">기부금</label>
+<input type="number" id="ye-donation" value="0" min="0" max="10000" step="10" inputmode="numeric">
+<p class="bcalc-hint">1,000만원까지 15%, 넘는 금액은 30% 공제해요. 고향사랑기부금은 10만~20만원 구간에 40%가 적용돼요(여기서는 일반 기부금으로 계산).</p>
+</div>
+<div class="bcalc-field">
+<label for="ye-insurance">보장성보험료</label>
+<input type="number" id="ye-insurance" value="0" min="0" max="1000" step="10" inputmode="numeric">
+<p class="bcalc-hint">연 100만원 한도로 12% 공제해요. 만기에 돌려받는 돈이 낸 보험료보다 많은 저축성 보험은 빠져요.</p>
+</div>
+</div>
+<div class="bcalc-actions">
+<button type="button" class="bcalc-btn" id="ye-reset">처음 값으로</button>
+</div>
+</section>
+
+<div id="ye-result" aria-live="polite">
+<div class="bcalc-summary">
+<div class="bcalc-sum is-main"><span class="bcalc-sum-k">예상 결정세액(소득세)</span><span class="bcalc-sum-v" id="ye-final">-</span><span class="bcalc-sum-s" id="ye-final-sub">지방소득세는 결정세액의 10%로 따로 계산해요</span></div>
+<div class="bcalc-sum"><span class="bcalc-sum-k">4대보험 근로자 부담(연)</span><span class="bcalc-sum-v" id="ye-ins">-</span><span class="bcalc-sum-s" id="ye-ins-sub">국민연금·건강보험·장기요양·고용보험 합계</span></div>
+<div class="bcalc-sum"><span class="bcalc-sum-k" id="ye-refund-k">예상 환급·추납</span><span class="bcalc-sum-v" id="ye-refund">-</span><span class="bcalc-sum-s" id="ye-refund-sub">기납부 소득세를 넣으면 계산돼요</span></div>
+</div>
+<div class="bcalc-tables"></div>
+</div>
+</div>
+
+<h2>계산에 넣은 기준</h2>
+<p>숫자가 어디서 나왔는지 확인할 수 있게 계산식과 근거를 함께 적었어요. 모두 2026년 12월 17일 기준으로 확인한 2026년 귀속 기준이고, 화면 표시는 원 단위로 반올림했어요.</p>
+<ul>
+<li><strong>4대보험(근로자 부담)</strong> — 국민연금 4.75%(총 9.5%, 기준소득월액 상한 659만원), 건강보험 3.595%(총 7.19%), 장기요양은 건강보험료의 13.14%(보수 대비 0.9448%), 고용보험 0.9%(실업급여 1.8%의 절반). 월 보수를 12개월로 곱해 연간액을 구해요. 4대보험은 근로자 부담분 전액이 소득공제 대상이고, 국민연금은 연금보험료공제(소득세법 제51조의3), 건강보험·장기요양·고용보험은 특별소득공제(제52조)로 빠져요.</li>
+<li><strong>근로소득공제</strong> — 총급여 500만원 이하 70%, 500만~1,500만원 350만원+(초과분 40%), 1,500만~4,500만원 750만원+(초과분 15%), 4,500만~1억원 1,200만원+(초과분 5%), 1억원 초과 1,475만원+(초과분 2%), 한도 2,000만원(소득세법 제47조).</li>
+<li><strong>신용카드 등</strong> — 연간 사용액이 총급여의 25%를 넘어야 하고, 넘는 부분을 신용카드 15%·체크카드와 현금영수증 30%·전통시장과 대중교통 40%·도서공연 등 30%로 계산해요. 최저사용금액은 공제율이 낮은 신용카드부터 채운 것으로 봐요. 기본한도는 총급여 7천만원 이하 300만원(자녀 1명 350만원·2명 이상 400만원), 7천만원 초과 250만원(275만원·300만원)이고, 전통시장·대중교통분은 200만원(총급여 7천만원 이하 300만원)까지 한도와 별도로 더해져요(조세특례제한법 제126조의2).</li>
+<li><strong>연금저축·IRP</strong> — 연금저축 600만원, IRP 등과 합쳐 900만원까지 공제 대상이고, 총급여 5,500만원 이하는 15%, 초과는 12%를 산출세액에서 빼요(소득세법 제59조의3).</li>
+<li><strong>월세</strong> — 총급여 8천만원 이하 무주택 세대주가 낸 월세 중 연 1,000만원까지, 총급여 5,500만원 이하는 17%, 초과는 15%를 세액에서 빼요(조세특례제한법 제95조의2).</li>
+<li><strong>의료비</strong> — 총급여의 3%를 넘은 금액부터 15%를 공제하고, 일반 부양가족 의료비는 연 700만원이 한도예요. 본인·6세 이하·65세 이상·장애인 의료비는 한도가 없고, 난임시술비는 30%로 계산해요(소득세법 제59조의4).</li>
+<li><strong>교육비</strong> — 취학 전·초중고는 1명당 300만원, 대학생은 1명당 900만원까지 15%를 공제해요. 본인 교육비는 한도가 없어요.</li>
+<li><strong>기부금</strong> — 1,000만원까지 15%, 넘는 금액은 30%를 세액에서 빼요.</li>
+<li><strong>세액공제 순서</strong> — 산출세액에서 근로소득세액공제(총급여 3,300만원 이하 최대 74만원 등 구간별 한도), 자녀세액공제, 연금계좌·보험료·의료비·교육비·기부금, 월세를 차례로 빼요. 보험료·의료비·교육비·기부금 공제를 하나도 받지 않고 월세도 없으면 표준세액공제 13만원을 대신 넣어요.</li>
+<li><strong>지방소득세</strong> — 결정세액의 10%를 더해요.</li>
+</ul>
+
+<h2>이 계산기에 없는 것</h2>
+<ul>
+<li><strong>주택자금 공제</strong> — 주택임차차입금 원리금 상환액(연 400만원 한도)과 장기주택저당차입금 이자(연 800만원 한도)는 넣지 않았어요. 해당되면 결과보다 실제 세금이 더 줄어요.</li>
+<li><strong>회사가 부담한 건강보험료</strong> — 급여명세서와 간소화 자료의 건강보험료에는 회사 부담분이 섞여 있을 수 있어요. 가장 정확한 방법은 연말정산 간소화 서비스에 뜬 건강보험료 금액을 보고, 여기 요율 칸을 그 금액에 맞게 고치는 거예요.</li>
+<li><strong>중소기업 취업자 소득세 감면·외국인 기술자 감면</strong> — 산출세액에서 빼는 감면이라 결과가 달라져요. 회사에 감면신청서를 낸 경우에는 이 계산보다 세금이 적어요.</li>
+<li><strong>기납부세액 자동 추정</strong> — 회사가 매달 떼간 소득세는 간이세액표로 정해져서 여기서 계산하지 않아요. 원천징수영수증의 기납부세액을 직접 넣으면 환급·추납액이 나와요.</li>
+<li><strong>미숙아·선천성이상아 의료비(20%), 장애인전용 보장성보험료(15%)</strong> — 따로 계산해야 해요.</li>
+<li><strong>종합소득이 함께 있는 경우</strong> — 사업·이자·배당소득이 있으면 공제 한도와 세율이 달라져요. 이 계산기는 근로소득만 있는 경우를 기준으로 해요.</li>
+</ul>
+
+<h2>관련 글</h2>
+<ul class="bcalc-related">
+<li><a href="/2026/12/17/year-end-tax-2026/">2026 연말정산 총정리｜2027년 1월 정산, 달라진 공제 7가지</a></li>
+<li><a href="/2026/12/11/credit-card-deduction-2026/">신용카드 소득공제 2026｜12월 31일까지, 총급여 25% 초과분부터</a></li>
+<li><a href="/2026/12/11/dependent-deduction-2026/">2026 연말정산 부양가족 인적공제｜1명당 150만원, 소득 100만원 이하</a></li>
+<li><a href="/2026/12/11/pension-irp-tax-credit-2026/">2026 연금저축·IRP 세액공제｜합산 900만원, 12월 31일 납입</a></li>
+<li><a href="/2026/12/11/monthly-rent-tax-credit-2026/">2026 무주택 세대주 월세 세액공제｜연 1,000만원 한도 15~17%</a></li>
+<li><a href="/2026/12/11/year-end-tax-birth-medical-2026/">2026 출산 연말정산｜조리원비 200만원 인정, 첫째 공제 30만원</a></li>
+<li><a href="/2026/12/13/insurance-tax-credit-2026/">2026 연말정산 보험료 세액공제｜100만원까지 12%, 최대 12만원</a></li>
+<li><a href="/tools/parental-benefit-calculator/">2026 출산·육아휴직 급여 모의 계산기</a></li>
+</ul>
+
+<h2>출처와 기준일</h2>
+<ul>
+<li>국세청, 「2026년 귀속 연말정산 종합 안내」·「세율」 — 기본세율 8단계, 소득공제 종합한도 2,500만원: https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=238938 · https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7873&amp;mi=2227</li>
+<li>국세청, 「연말정산 꼼꼼하게 챙겨서 혜택으로 돌려받으세요」(보도참고자료, 2026. 12. 16.) — 2026년 귀속분부터 적용되는 개정 내용(신용카드 한도, 월세 배우자 공제, 교육비 확대, 보육수당 비과세, 자녀세액공제 나이): https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?nttSn=1356780</li>
+<li>국가법령정보센터, 「소득세법」 제47조(근로소득공제)·제51조의3(연금보험료공제)·제52조(특별소득공제)·제55조(세율)·제59조(근로소득세액공제)·제59조의2(자녀세액공제)·제59조의3(연금계좌세액공제)·제59조의4(특별세액공제): https://www.law.go.kr/법령/소득세법</li>
+<li>국가법령정보센터, 「조세특례제한법」 제95조의2(월세액 세액공제)·제126조의2(신용카드 등 사용금액 소득공제): https://www.law.go.kr/법령/조세특례제한법</li>
+<li>4대사회보험 정보연계센터, 「4대사회보험료 모의계산」(2026년 기준) — 국민연금 9.5%, 건강보험 7.19%, 장기요양 0.9448%, 고용보험 실업급여 1.8%, 기준소득월액 41만~659만원: https://www.4insure.or.kr/pbiz/ntcn/inscSmlCalcView.do</li>
+<li>국민연금공단, 「4대 보험 보험료율」(2026년 1월 기준) — 국민연금 9.5%(근로자 4.75%), 건강보험(장기요양 포함) 8.1348%(근로자 4.0674%), 고용보험 0.9%: https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0097M0.do</li>
+</ul>
+<p class="bcalc-note">기준일 2026-12-17. 이 계산기는 제도 안내용이며 세무 자문이 아니에요. 실제 결정세액은 회사가 제출한 소득·세액공제신고서와 국세청 간소화 자료, 연말정산 결과에 따라 달라집니다. 문의는 국세상담센터 126(연말정산 상담 126 → 1 → 5)으로 하세요.</p>
+
+<script src="{{ '/assets/js/year-end-tax-calc.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}"></script>
+<script>
+(function () {
+  var root = document.querySelector('.bcalc');
+  if (!root || !window.YearEndTaxCalc) return;
+  var DEFAULTS = {
+    gross: 5000, people: 3, np: 4.75, hi: 3.595, ltc: 13.14, ei: 0.9,
+    npCap: true, seniors: 0, disabled: 0, kids: 1, birth: 'none',
+    cardS: 1800, cardD: 600, cardT: 0, cardP: 0, cardC: 0,
+    pension: 0, irp: 0, rent: 0,
+    medGeneral: 0, medSpecial: 0, medInf: 0,
+    eduMinor: 0, eduMinorN: 0, eduCollege: 0, eduCollegeN: 0, eduSelf: 0,
+    donation: 0, insurance: 0, prepaid: 0
+  };
+  var ids = {
+    gross: 'ye-gross', people: 'ye-people', np: 'ye-np', hi: 'ye-hi', ltc: 'ye-ltc', ei: 'ye-ei',
+    npCap: 'ye-np-cap', seniors: 'ye-seniors', disabled: 'ye-disabled', kids: 'ye-kids', birth: 'ye-birth',
+    cardS: 'ye-card-s', cardD: 'ye-card-d', cardT: 'ye-card-t', cardP: 'ye-card-p', cardC: 'ye-card-c',
+    pension: 'ye-pension', irp: 'ye-irp', rent: 'ye-rent',
+    medGeneral: 'ye-med-general', medSpecial: 'ye-med-special', medInf: 'ye-med-inf',
+    eduMinor: 'ye-edu-minor', eduMinorN: 'ye-edu-minor-n', eduCollege: 'ye-edu-college', eduCollegeN: 'ye-edu-college-n', eduSelf: 'ye-edu-self',
+    donation: 'ye-donation', insurance: 'ye-insurance', prepaid: 'ye-prepaid', prepaidToggle: 'ye-prepaid-toggle'
+  };
+  var el = {};
+  Object.keys(ids).forEach(function (k) { el[k] = document.getElementById(ids[k]); });
+  var out = {
+    final: document.getElementById('ye-final'),
+    finalSub: document.getElementById('ye-final-sub'),
+    ins: document.getElementById('ye-ins'),
+    insSub: document.getElementById('ye-ins-sub'),
+    refund: document.getElementById('ye-refund'),
+    refundK: document.getElementById('ye-refund-k'),
+    refundSub: document.getElementById('ye-refund-sub'),
+    tables: root.querySelector('.bcalc-tables'),
+    prepaidWrap: document.getElementById('ye-prepaid-wrap')
+  };
+
+  function money(v) { return Math.round(v * 10000).toLocaleString('ko-KR') + '원'; }
+  function moneyMan(v) { return Math.round(v).toLocaleString('ko-KR') + '만원'; }
+  function pct(v) { var n = Math.round(v * 1000) / 1000; return (n % 1 === 0 ? n.toFixed(0) : String(n)) + '%'; }
+
+  function readInput() {
+    return {
+      gross: Number(el.gross.value) || 0,
+      people: Number(el.people.value) || 1,
+      rates: {
+        np: Number(el.np.value) || 0,
+        hi: Number(el.hi.value) || 0,
+        ltc: Number(el.ltc.value) || 0,
+        ei: Number(el.ei.value) || 0
+      },
+      useNpCap: el.npCap.checked,
+      seniors: Number(el.seniors.value) || 0,
+      disabled: Number(el.disabled.value) || 0,
+      kids: Number(el.kids.value) || 0,
+      birth: el.birth.value,
+      cardS: Number(el.cardS.value) || 0,
+      cardD: Number(el.cardD.value) || 0,
+      cardT: Number(el.cardT.value) || 0,
+      cardP: Number(el.cardP.value) || 0,
+      cardC: Number(el.cardC.value) || 0,
+      pension: Number(el.pension.value) || 0,
+      irp: Number(el.irp.value) || 0,
+      rent: Number(el.rent.value) || 0,
+      medGeneral: Number(el.medGeneral.value) || 0,
+      medSpecial: Number(el.medSpecial.value) || 0,
+      medInfertility: Number(el.medInf.value) || 0,
+      eduMinor: Number(el.eduMinor.value) || 0,
+      eduMinorN: Number(el.eduMinorN.value) || 0,
+      eduCollege: Number(el.eduCollege.value) || 0,
+      eduCollegeN: Number(el.eduCollegeN.value) || 0,
+      eduSelf: Number(el.eduSelf.value) || 0,
+      donation: Number(el.donation.value) || 0,
+      insurance: Number(el.insurance.value) || 0,
+      prepaid: Number(el.prepaid.value) || 0
+    };
+  }
+
+  function table(title, head, rows, footer) {
+    var html = '<h3>' + title + '</h3><table><thead><tr>';
+    head.forEach(function (h, i) { html += '<th' + (i === head.length - 1 ? ' class="num"' : '') + '>' + h + '</th>'; });
+    html += '</tr></thead><tbody>';
+    rows.forEach(function (r) {
+      html += '<tr>';
+      r.forEach(function (c, i) { html += '<td' + (i === r.length - 1 ? ' class="num"' : '') + '>' + c + '</td>'; });
+      html += '</tr>';
+    });
+    html += '</tbody>';
+    if (footer) {
+      html += '<tfoot><tr>';
+      footer.forEach(function (c, i) { html += '<td' + (i === footer.length - 1 ? ' class="num"' : '') + '>' + c + '</td>'; });
+      html += '</tr></tfoot>';
+    }
+    return html + '</table>';
+  }
+
+  function render() {
+    var input = readInput();
+    var r = window.YearEndTaxCalc.calcAll(input);
+    var C = window.YearEndTaxCalc.CAPS;
+    var npBase = r.ins.npBase;
+
+    out.final.textContent = money(r.final);
+    out.finalSub.textContent = '지방소득세 ' + money(r.local) + ' 포함 총 ' + money(r.totalTax);
+    out.ins.textContent = money(r.ins.total);
+    out.insSub.textContent = '월 보수 ' + money(r.ins.monthly) + ' 기준 · 보수의 약 ' + (r.gross > 0 ? (r.ins.total / r.gross * 100).toFixed(2) : '0') + '%';
+    if (r.refund === null) {
+      out.refund.textContent = '—';
+      out.refundK.textContent = '예상 환급·추납';
+      out.refundSub.textContent = '기납부 소득세를 넣으면 계산돼요';
+    } else if (r.refund >= 0) {
+      out.refund.textContent = money(r.refund);
+      out.refundK.textContent = '예상 환급액';
+      out.refundSub.textContent = '기납부 ' + money(r.prepaid) + ' − 결정세액 ' + money(r.totalTax);
+    } else {
+      out.refund.textContent = money(-r.refund) + ' 더';
+      out.refundK.textContent = '예상 추가 납부';
+      out.refundSub.textContent = '기납부 ' + money(r.prepaid) + ' − 결정세액 ' + money(r.totalTax);
+    }
+
+    var html = '';
+
+    /* 4대보험 */
+    html += table('① 4대보험 — 요율별 근로자 부담', ['항목', '요율', '월', '연'], [
+      ['국민연금 (기준소득월액 ' + moneyMan(npBase) + ')', pct(input.rates.np), money(npBase * input.rates.np / 100), money(r.ins.np)],
+      ['건강보험', pct(input.rates.hi), money(r.ins.hi / 12), money(r.ins.hi)],
+      ['장기요양 (건강보험료의 ' + pct(input.rates.ltc) + ')', '—', money(r.ins.ltc / 12), money(r.ins.ltc)],
+      ['고용보험 (실업급여)', pct(input.rates.ei), money(r.ins.ei / 12), money(r.ins.ei)]
+    ], ['합계', '—', money(r.ins.total / 12), money(r.ins.total)]);
+    html += '<p class="bcalc-foot">근로자 부담분은 전액 소득공제 대상이에요. 국민연금 ' + money(r.ins.np) + '은 연금보험료공제로, 나머지 ' + money(r.specialDed) + '은 특별소득공제로 빠져요.' +
+      (input.useNpCap && r.ins.monthly > npBase ? ' 월 보수가 ' + moneyMan(C.npCapMonth) + '을 넘어 국민연금은 상한까지만 계산했어요.' : '') + '</p>';
+
+    /* 소득공제 */
+    html += table('② 소득공제 — 근로소득금액에서 빼는 금액', ['구분', '내용', '금액'], [
+      ['근로소득공제', '총급여 ' + moneyMan(r.gross) + ' 기준', money(r.earnedDed)],
+      ['인적공제', '기본 ' + input.people + '명 + 추가공제', money(r.personal)],
+      ['연금보험료공제', '국민연금 근로자 부담', money(r.pensionDed)],
+      ['특별소득공제', '건강보험·장기요양·고용보험', money(r.specialDed)],
+      ['신용카드 등', '최저사용금액 ' + moneyMan(r.card.minimum) + ' · 한도 ' + moneyMan(r.card.limit) + (r.card.extra > 0 ? ' + 추가 ' + moneyMan(r.card.extra) : ''), money(r.otherDed)]
+    ], ['소득공제 합계', '근로소득금액 ' + money(r.earnedIncome), money(r.deduction)]);
+    html += '<p class="bcalc-foot">근로소득금액 ' + money(r.earnedIncome) + ' − 소득공제 ' + money(r.deduction) + ' = 과세표준 ' + money(r.taxBase) + '. 과세표준에 기본세율(6~45%)을 곱해 산출세액 ' + money(r.tax) + '이 나왔어요.' +
+      (r.card.total > 0 && r.card.amount === 0 ? ' 카드 사용액이 총급여의 25%(' + money(r.card.minimum) + ')를 넘지 않아 카드 공제는 0원이에요.' : '') + '</p>';
+
+    /* 세액공제 */
+    var creditRows = [
+      ['근로소득세액공제', '산출세액과 총급여 구간 한도 적용', money(r.cEarned)]
+    ];
+    if (r.cChild > 0) creditRows.push(['자녀세액공제', '자녀 ' + input.kids + '명', money(r.cChild)]);
+    if (r.cBirth > 0) creditRows.push(['출산·입양 세액공제', '2026년 출생·입양', money(r.cBirth)]);
+    if (r.cPension > 0) creditRows.push(['연금계좌', '공제대상 ' + moneyMan(r.pensionBase), money(r.cPension)]);
+    if (r.cInsurance > 0) creditRows.push(['보장성보험료', '12%', money(r.cInsurance)]);
+    if (r.cMedical > 0) creditRows.push(['의료비', '공제대상 ' + moneyMan(r.medBase) + ' · 15%(난임 30%)', money(r.cMedical)]);
+    if (r.cEdu > 0) creditRows.push(['교육비', '공제대상 ' + moneyMan(r.eduAmount) + ' · 15%', money(r.cEdu)]);
+    if (r.cDonation > 0) creditRows.push(['기부금', '15% / 1,000만원 초과 30%', money(r.cDonation)]);
+    if (r.cRent > 0) creditRows.push(['월세', '한도 ' + moneyMan(Math.min(input.rent, C.rentCap)) + ' · ' + (r.gross <= C.rentHighRate ? '17%' : '15%'), money(r.cRent)]);
+    if (r.cStandard > 0) creditRows.push(['표준세액공제', '특별세액공제 대신 13만원', money(r.cStandard)]);
+    html += table('③ 세액공제 — 산출세액에서 빼는 금액', ['항목', '기준', '금액'], creditRows,
+      ['세액공제 합계', r.used < r.credits ? '산출세액까지만 반영' : '', money(r.used)]);
+
+    /* 최종 */
+    html += table('④ 최종 세액', ['구분', '내용', '금액'], [
+      ['산출세액', '과세표준 ' + moneyMan(r.taxBase) + ' × 기본세율', money(r.tax)],
+      ['세액공제', '위 ③ 합계', '−' + money(r.used)],
+      ['결정세액(소득세)', '', money(r.final)],
+      ['지방소득세', '결정세액의 10%', money(r.local)]
+    ], ['총 납부세액', '소득세 + 지방소득세', money(r.totalTax)]);
+
+    out.tables.innerHTML = html;
+  }
+
+  /* GA4 익명 통계 — 금액·개인 식별 정보는 보내지 않고 조건의 범주만 남긴다. */
+  var trackTimer = null;
+  function track(action, params) {
+    if (typeof window.gtag !== 'function') return;
+    try { window.gtag('event', action, params || {}); } catch (e) {}
+  }
+  function grossBand(v) {
+    if (v <= 0) return '0';
+    if (v <= 3000) return '~3000';
+    if (v <= 5500) return '3000-5500';
+    if (v <= 8000) return '5500-8000';
+    if (v <= 12000) return '8000-12000';
+    return '12000+';
+  }
+  function userChanged() {
+    render();
+    clearTimeout(trackTimer);
+    trackTimer = setTimeout(function () {
+      var i = readInput();
+      track('calc_run', {
+        tool: 'year_end_tax_2026',
+        gross_band: grossBand(i.gross),
+        has_children: i.kids > 0,
+        has_rent: i.rent > 0,
+        has_pension: (i.pension + i.irp) > 0,
+        has_medical: (i.medGeneral + i.medSpecial) > 0
+      });
+    }, 800);
+  }
+
+  function syncPrepaid() {
+    out.prepaidWrap.style.display = el.prepaidToggle.checked ? '' : 'none';
+    if (!el.prepaidToggle.checked) el.prepaid.value = 0;
+    render();
+  }
+
+  var watch = ['gross', 'people', 'np', 'hi', 'ltc', 'ei', 'seniors', 'disabled', 'kids', 'cardS', 'cardD', 'cardT', 'cardP', 'cardC',
+    'pension', 'irp', 'rent', 'medGeneral', 'medSpecial', 'medInf', 'eduMinor', 'eduMinorN', 'eduCollege', 'eduCollegeN', 'eduSelf',
+    'donation', 'insurance', 'prepaid'];
+  watch.forEach(function (k) {
+    if (!el[k]) return;
+    el[k].addEventListener('input', userChanged);
+    el[k].addEventListener('change', userChanged);
+  });
+  el.npCap.addEventListener('change', userChanged);
+  el.birth.addEventListener('change', userChanged);
+  el.prepaidToggle.addEventListener('change', syncPrepaid);
+
+  document.getElementById('ye-reset').addEventListener('click', function () {
+    Object.keys(DEFAULTS).forEach(function (k) {
+      if (!el[k]) return;
+      if (k === 'npCap') el[k].checked = DEFAULTS[k];
+      else el[k].value = DEFAULTS[k];
+    });
+    el.prepaidToggle.checked = false;
+    out.prepaidWrap.style.display = 'none';
+    render();
+    track('calc_reset', { tool: 'year_end_tax_2026' });
+  });
+
+  var relatedLinks = document.querySelectorAll('.bcalc-related a');
+  for (var k = 0; k < relatedLinks.length; k++) {
+    relatedLinks[k].addEventListener('click', function () {
+      track('calc_related_click', { link_path: this.getAttribute('href') || '' });
+    });
+  }
+
+  render();
+  window.__yeRender = render;
+})();
+</script>
