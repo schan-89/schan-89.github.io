@@ -173,17 +173,17 @@ main_class: container
   }
   function table(title, head, rows, footer) {
     var html = '<h3>' + title + '</h3><table><thead><tr>';
-    head.forEach(function (h, i) { html += '<th' + (i > 0 ? ' class="num"' : '') + '>' + h + '</th>'; });
+    head.forEach(function (h, i) { html += '<th' + (i === head.length - 1 ? ' class="num"' : '') + '>' + h + '</th>'; });
     html += '</tr></thead><tbody>';
     rows.forEach(function (r) {
       html += '<tr>';
-      r.forEach(function (c, i) { html += '<td' + (i > 0 ? ' class="num"' : '') + '>' + c + '</td>'; });
+      r.forEach(function (c, i) { html += '<td' + (i === r.length - 1 ? ' class="num"' : '') + '>' + c + '</td>'; });
       html += '</tr>';
     });
     html += '</tbody>';
     if (footer) {
       html += '<tfoot><tr>';
-      footer.forEach(function (c, i) { html += '<td' + (i > 0 ? ' class="num"' : '') + '>' + c + '</td>'; });
+      footer.forEach(function (c, i) { html += '<td' + (i === footer.length - 1 ? ' class="num"' : '') + '>' + c + '</td>'; });
       html += '</tr></tfoot>';
     }
     return html + '</table>';
