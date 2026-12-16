@@ -1141,8 +1141,11 @@ body.search-open { overflow: hidden; }
 .bcalc-sum-s { font-size: .78rem; color: var(--muted); }
 
 .bcalc-tables { font-variant-numeric: tabular-nums; }
+.bcalc-tables table { display: table; width: 100%; table-layout: auto; }
 .bcalc-tables td.num,
-.bcalc-tables th.num { text-align: right; white-space: nowrap; }
+.bcalc-tables th.num { width: clamp(6.5rem, 22%, 9rem); text-align: right; white-space: nowrap; }
+.bcalc-tables td:nth-child(2),
+.bcalc-tables th:nth-child(2) { width: 45%; }
 .bcalc-tables tfoot td { font-weight: 700; background: var(--surface-soft); }
 .bcalc-foot { margin: .5rem 0 0; font-size: .86rem; color: var(--text-soft); }
 .bcalc-note { font-size: .86rem; color: var(--muted); }
