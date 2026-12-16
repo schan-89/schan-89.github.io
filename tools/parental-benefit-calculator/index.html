@@ -103,7 +103,7 @@ main_class: container
 </ul>
 
 <h2>관련 글</h2>
-<ul>
+<ul class="bcalc-related">
 <li><a href="/2026/12/11/parental-leave-benefit-2026/">2026 육아휴직급여 — 첫 3개월 최대 250만원, 구간별 금액과 6+6 특례</a></li>
 <li><a href="/2026/12/14/birth-leave-benefit-2026/">2026 출산전후휴가 급여 — 월 최대 220만원, 90일 중 회사가 주는 날</a></li>
 <li><a href="/2026/12/11/birth-childcare-subsidy-2026/">2026 원주 출산·육아 지원금 — 첫만남 200만원부터 강원 육아기본수당까지</a></li>
@@ -240,13 +240,54 @@ main_class: container
     for (var i = 0; i < radios.length; i++) radios[i].checked = radios[i].value === DEFAULTS.company;
     render();
   }
+  /* GA4 익명 통계 — 방문자가 입력한 금액(월급)과 개인을 식별할 수 있는 값은 보내지 않고,
+     "어떤 조건으로 계산했는지" 범주만 남긴다. (개인정보 최소수집 원칙) */
+  var trackTimer = null;
+  function track(action, params) {
+    if (typeof window.gtag !== 'function') return;
+    try { window.gtag('event', action, params || {}); } catch (e) {}
+  }
+  function regionType(v) {
+    if (v === 'wonju') return 'wonju';
+    if (v === 'other') return 'non_metro';
+    return 'metro';
+  }
+  function monthsBand(m) {
+    var n = Number(m) || 0;
+    if (n <= 0) return '0';
+    if (n <= 6) return '1-6';
+    return '7-12';
+  }
+  function userChanged() {
+    render();
+    clearTimeout(trackTimer);
+    trackTimer = setTimeout(function () {
+      var i = readInput();
+      track('calc_run', {
+        region_type: regionType(i.region),
+        leave_months_band: monthsBand(i.leaveMonths),
+        has_6plus6: i.sixSix,
+        has_uninsured: i.uninsured,
+        has_spouse_leave: i.spouseLeave
+      });
+    }, 800);
+  }
   [el.income, el.months, el.leaveType, el.region, el.order, el.sixSix, el.single, el.spouse, el.uninsured].forEach(function (node) {
-    node.addEventListener('input', render);
-    node.addEventListener('change', render);
+    node.addEventListener('input', userChanged);
+    node.addEventListener('change', userChanged);
   });
   var radios2 = document.querySelectorAll('input[name="bc-company"]');
-  for (var j = 0; j < radios2.length; j++) radios2[j].addEventListener('change', render);
-  el.reset.addEventListener('click', reset);
+  for (var j = 0; j < radios2.length; j++) radios2[j].addEventListener('change', userChanged);
+  el.reset.addEventListener('click', function () {
+    reset();
+    track('calc_reset', {});
+  });
+  var relatedLinks = document.querySelectorAll('.bcalc-related a');
+  for (var k = 0; k < relatedLinks.length; k++) {
+    relatedLinks[k].addEventListener('click', function () {
+      track('calc_related_click', { link_path: this.getAttribute('href') || '' });
+    });
+  }
   el.months.addEventListener('input', function () { el.monthsOut.textContent = el.months.value + '개월'; });
   render();
   window.__bcalcRender = render;

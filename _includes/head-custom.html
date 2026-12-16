@@ -7,6 +7,18 @@
 {%- unless naver_code == "" %}
 <meta name="naver-site-verification" content="{{ naver_code }}">
 {%- endunless %}
+{%- comment -%} ── Google 애널리틱스 4: _config.yml 의 ga4.measurement_id 를 채우면 자동 삽입 ── {%- endcomment -%}
+{%- assign ga4_id = site.ga4.measurement_id | default: "" -%}
+{%- unless ga4_id == "" %}
+<!-- Google tag (gtag.js) — GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ ga4_id }}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', '{{ ga4_id }}');
+</script>
+{%- endunless %}
 {%- comment -%} ── Google AdSense: _config.yml 의 adsense.client 를 채우면 자동 삽입 ── {%- endcomment -%}
 {%- assign ad_client = site.adsense.client | default: "" -%}
 {%- unless ad_client == "" %}
