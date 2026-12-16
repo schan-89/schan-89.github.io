@@ -1,0 +1,244 @@
+---
+layout: page
+title: "2026 출산·육아휴직 급여 모의 계산기"
+description: "통상임금과 회사 규모, 휴직 개월을 넣으면 2026년 출산전후휴가 급여와 육아휴직 급여, 첫만남이용권·부모급여·아동수당까지 한 번에 계산합니다. 원주시·강원 수당과 6+6 특례도 반영합니다."
+permalink: /tools/parental-benefit-calculator/
+eyebrow: 무료 계산기
+main_class: container
+---
+<div class="bcalc">
+<p class="bcalc-lead">출산을 앞두고 가장 궁금한 건 "그래서 우리 집은 얼마 들어오나"예요. 통상임금과 회사 규모, 휴직 개월 수를 넣으면 2026년 기준 출산전후휴가 급여와 육아휴직 급여를 계산하고, 첫만남이용권·부모급여·아동수당 같은 현금 지원까지 더해 보여 드려요.</p>
+<div class="bcalc-flag"><span>기준일 2026-12-16</span><span>2026년 고시·법령 기준</span><span>모의 계산이며 실제 지급액은 회사·고용센터 심사 결과예요</span></div>
+<section class="bcalc-card" aria-label="계산 조건 입력">
+<div class="bcalc-grid">
+<div class="bcalc-field">
+<label for="bc-income">월 통상임금(만원)</label>
+<input type="number" id="bc-income" value="300" min="0" max="5000" step="10" inputmode="numeric">
+<p class="bcalc-hint">휴직·휴가 시작일 기준 통상임금이에요. 기본급과 고정수당을 합친 세전 금액으로 넣어 주세요.</p>
+</div>
+<div class="bcalc-field">
+<span class="bcalc-label" id="bc-company-label">회사 규모</span>
+<div class="bcalc-seg" role="group" aria-labelledby="bc-company-label">
+<label><input type="radio" name="bc-company" value="priority" checked><span>우선지원대상기업</span></label>
+<label><input type="radio" name="bc-company" value="large"><span>대규모기업</span></label>
+</div>
+<p class="bcalc-hint">회사 규모로 급여를 내는 주체가 갈려요. 근로자가 받는 총액은 두 경우 같아요.</p>
+</div>
+<div class="bcalc-field">
+<label for="bc-leave-type">출산전후휴가 기간</label>
+<select id="bc-leave-type">
+<option value="single" selected>단태아 90일</option>
+<option value="premature">미숙아 100일</option>
+<option value="multiple">다태아 120일</option>
+</select>
+</div>
+<div class="bcalc-field">
+<label for="bc-months">육아휴직 사용 개월(본인)</label>
+<div class="bcalc-range-row">
+<input type="range" id="bc-months" min="0" max="12" step="1" value="12">
+<output class="bcalc-range-val" for="bc-months" id="bc-months-out">12개월</output>
+</div>
+<p class="bcalc-hint">자녀 1명당 최대 12개월이 기본이에요. 조건을 채우면 6개월을 더 쓸 수 있지만 여기서는 12개월까지만 계산해요.</p>
+</div>
+<div class="bcalc-field">
+<label for="bc-region">거주 지역</label>
+<select id="bc-region">
+<option value="metro" selected>서울·경기·인천(수도권)</option>
+<option value="wonju">강원 원주시</option>
+<option value="other">그 외 비수도권</option>
+</select>
+<p class="bcalc-hint">아동수당 추가 5,000원과 원주시·강원 수당이 지역에 따라 갈려요.</p>
+</div>
+<div class="bcalc-field">
+<label for="bc-order">출생 순위</label>
+<select id="bc-order">
+<option value="1" selected>첫째</option>
+<option value="2">둘째</option>
+<option value="3">셋째 이상</option>
+</select>
+</div>
+</div>
+<div class="bcalc-checks">
+<label><input type="checkbox" id="bc-sixsix"><span>부모 함께 육아휴직(6+6) 적용 — 생후 18개월 안에 부모가 모두 사용</span></label>
+<label><input type="checkbox" id="bc-single"><span>한부모 근로자 — 첫 3개월 상한 300만원</span></label>
+<label><input type="checkbox" id="bc-spouse"><span>배우자 출산휴가 급여 20일도 함께 계산</span></label>
+<label><input type="checkbox" id="bc-uninsured"><span>고용보험 미적용(프리랜서·1인 사업자) — 출산급여 150만원</span></label>
+</div>
+<div class="bcalc-actions">
+<button type="button" class="bcalc-btn" id="bc-reset">처음 값으로</button>
+</div>
+</section>
+<div id="bc-result" aria-live="polite">
+<div class="bcalc-summary">
+<div class="bcalc-sum is-main"><span class="bcalc-sum-k">총 예상 수령액</span><span class="bcalc-sum-v" id="bc-total">-</span><span class="bcalc-sum-s" id="bc-total-sub">휴가·휴직 급여 + 현금 지원 합계</span></div>
+<div class="bcalc-sum"><span class="bcalc-sum-k">휴가·휴직 급여</span><span class="bcalc-sum-v" id="bc-emp">-</span><span class="bcalc-sum-s">회사 + 고용보험에서 받는 급여</span></div>
+<div class="bcalc-sum"><span class="bcalc-sum-k">현금 지원금(0~24개월)</span><span class="bcalc-sum-v" id="bc-sup">-</span><span class="bcalc-sum-s">첫만남이용권·부모급여·아동수당 등</span></div>
+</div>
+<div class="bcalc-tables"></div>
+</div>
+</div>
+
+<h2>계산에 넣은 기준</h2>
+<p>숫자가 어디서 나왔는지 알아야 결과를 믿고 쓸 수 있어요. 아래는 모두 2026년 12월 16일 기준으로 확인한 값이고, 계산식도 함께 적어 두었어요. 화면의 금액은 만원 단위로 반올림했어요.</p>
+<ul>
+<li><strong>출산전후휴가 급여</strong> — 통상임금 100%, 30일 기준 상한 220만원. 최초 60일(다태아 75일)은 통상임금 전액이 기준이고, 나머지 30일(미숙아 40일·다태아 45일)은 상한까지만 나와요. 우선지원대상기업은 90일 전부를 고용보험이 상한까지 주고 상한 초과분은 회사가 최초 60일분만 채워요. 대규모기업은 최초 60일을 회사가 직접 줘요. 두 경우 근로자가 받는 총액은 같아요.</li>
+<li><strong>육아휴직 급여</strong> — 1~3개월 통상임금 100%·월 상한 250만원(한부모 300만원), 4~6개월 100%·200만원, 7개월부터 80%·160만원. 월 하한은 70만원이에요.</li>
+<li><strong>6+6 부모 함께 육아휴직</strong> — 자녀 생후 18개월 안에 부모가 모두 쓸 때 각자 첫 6개월 상한이 250·250·300·350·400·450만원으로 올라가요. 여기서는 본인 몫만 계산해요.</li>
+<li><strong>배우자 출산휴가 급여</strong> — 20일, 통상임금 100%, 2026년 상한 1,684,210원. 우선지원대상기업 근로자에게 지급돼요.</li>
+<li><strong>첫만남이용권</strong> — 첫째 200만원, 둘째 이상 300만원(카드 포인트). 사용기한은 출생일부터 2년이에요.</li>
+<li><strong>부모급여</strong> — 0세 월 100만원 × 12개월 + 1세 월 50만원 × 12개월 = 1,800만원. 출생일 포함 60일 안에 신청한 경우예요.</li>
+<li><strong>아동수당</strong> — 월 10만원, 비수도권은 5,000원을 더해 월 10만 5,000원. 여기서는 24개월분만 계산해요.</li>
+<li><strong>원주시 출생축하금</strong> — 첫째 30만원, 둘째 50만원, 셋째 이상 100만원(원주시를 고른 경우).</li>
+<li><strong>강원 육아기본수당</strong> — 12~47개월 월 50만원(원주시를 고른 경우). 0~24개월 구간에 해당하는 12개월분 600만원만 넣었어요.</li>
+<li><strong>고용보험 미적용자 출산급여</strong> — 총 150만원(월 50만원 × 3개월분 일괄). 프리랜서·1인 사업자를 고르면 휴가·휴직 급여 대신 이 금액이 들어가요.</li>
+</ul>
+
+<h2>이 계산기에 없는 것</h2>
+<ul>
+<li><strong>어린이집 이용 시 부모급여 구조</strong> — 0세반 보육료 584,000원을 빼고 차액 416,000원을 현금으로 받는 구조라 가정양육과 금액이 달라요. 여기서는 가정양육 기준으로 계산했어요.</li>
+<li><strong>2027년 개편(아이맞이지원금·아동기본수당)</strong> — 2026년 12월 16일 현재 국회 본회의를 통과하지 않아 넣지 않았어요. 시행이 확정되면 다시 계산해 드릴게요.</li>
+<li><strong>지자체별 추가 지원</strong> — 원주시 외 지자체의 출생축하금·육아수당은 반영되지 않았어요. 사는 곳 행정복지센터 안내를 함께 보세요.</li>
+<li><strong>세금과 건강보험료</strong> — 금액은 세전 기준이고, 육아휴직 급여는 근로소득으로 잡혀요. 연말정산 결과는 따로 계산해야 해요.</li>
+<li><strong>미숙아·다태아 상한 적용 방식</strong> — 상한을 단태아와 같은 30일 220만원 기준으로 계산했어요. 태아 수에 따라 상한이 달라지는 경우에는 고용센터 확인이 필요해요.</li>
+</ul>
+
+<h2>관련 글</h2>
+<ul>
+<li><a href="/2026/12/11/parental-leave-benefit-2026/">2026 육아휴직급여 — 첫 3개월 최대 250만원, 구간별 금액과 6+6 특례</a></li>
+<li><a href="/2026/12/14/birth-leave-benefit-2026/">2026 출산전후휴가 급여 — 월 최대 220만원, 90일 중 회사가 주는 날</a></li>
+<li><a href="/2026/12/11/birth-childcare-subsidy-2026/">2026 원주 출산·육아 지원금 — 첫만남 200만원부터 강원 육아기본수당까지</a></li>
+<li><a href="/2026/12/15/uninsured-maternity-benefit-2026/">고용보험 미적용자 출산급여 — 총 150만원, 출산 후 1년 안에</a></li>
+<li><a href="/2026/12/15/employer-parental-leave-subsidy-2026/">육아휴직 사업주 지원금 2026 — 대체인력 월 최대 140만원</a></li>
+<li><a href="/2026/12/15/newborn-special-loan-2026/">신생아 특례대출 — 구입 4억·전세 2.4억, 소득 기준</a></li>
+</ul>
+
+<h2>출처와 기준일</h2>
+<ul>
+<li>국가법령정보센터, 「고용보험법」 제75조·제76조(출산전후휴가 급여등), 같은 법 시행령 제95조(육아휴직 급여) — law.go.kr</li>
+<li>고용노동부, 「출산전후휴가 급여등 상한액 고시」(고용노동부고시 제2025-124호, 2025. 12. 30.) — 2026년 30일 기준 220만원</li>
+<li>보건복지부, 부모급여·아동수당·첫만남이용권 안내 — mohw.go.kr, 복지로(bokjiro.go.kr)</li>
+<li>원주시 복지포털 「출산장려시책」·「강원특별자치도 육아기본수당」 — wonju.go.kr</li>
+<li>고용24, 출산전후 휴가급여·육아휴직 급여 모의계산 — work24.go.kr</li>
+</ul>
+<p class="bcalc-note">기준일 2026-12-16. 이 계산기는 제도 안내용이며 법률·세무 자문이 아니에요. 실제 지급 여부와 금액은 관할 고용센터와 지자체의 결정이 기준이에요. 문의는 고용노동부 고객상담센터 1350, 보건복지상담센터 129예요.</p>
+
+<script src="{{ '/assets/js/benefit-calc.js' | relative_url }}"></script>
+<script>
+(function () {
+  var root = document.querySelector('.bcalc');
+  if (!root || !window.BenefitCalc) return;
+  var el = {
+    income: document.getElementById('bc-income'),
+    months: document.getElementById('bc-months'),
+    monthsOut: document.getElementById('bc-months-out'),
+    leaveType: document.getElementById('bc-leave-type'),
+    region: document.getElementById('bc-region'),
+    order: document.getElementById('bc-order'),
+    sixSix: document.getElementById('bc-sixsix'),
+    single: document.getElementById('bc-single'),
+    spouse: document.getElementById('bc-spouse'),
+    uninsured: document.getElementById('bc-uninsured'),
+    reset: document.getElementById('bc-reset'),
+    total: document.getElementById('bc-total'),
+    totalSub: document.getElementById('bc-total-sub'),
+    emp: document.getElementById('bc-emp'),
+    sup: document.getElementById('bc-sup'),
+    tables: root.querySelector('.bcalc-tables')
+  };
+  var DEFAULTS = { income: 300, months: 12, company: 'priority', leaveType: 'single', region: 'metro', order: 1 };
+  function fmt(v) {
+    var n = Math.round(v * 10) / 10;
+    var s = Math.abs(n % 1) < 0.05 ? n.toFixed(0) : n.toFixed(1);
+    return Number(s).toLocaleString('ko-KR') + '만원';
+  }
+  function company() {
+    var checked = document.querySelector('input[name="bc-company"]:checked');
+    return checked ? checked.value : 'priority';
+  }
+  function readInput() {
+    return {
+      income: Number(el.income.value) || 0,
+      company: company(),
+      leaveType: el.leaveType.value,
+      leaveMonths: Number(el.months.value) || 0,
+      region: el.region.value,
+      birthOrder: Number(el.order.value) || 1,
+      sixSix: el.sixSix.checked,
+      singleParent: el.single.checked,
+      spouseLeave: el.spouse.checked,
+      uninsured: el.uninsured.checked
+    };
+  }
+  function table(title, head, rows, footer) {
+    var html = '<h3>' + title + '</h3><table><thead><tr>';
+    head.forEach(function (h, i) { html += '<th' + (i > 0 ? ' class="num"' : '') + '>' + h + '</th>'; });
+    html += '</tr></thead><tbody>';
+    rows.forEach(function (r) {
+      html += '<tr>';
+      r.forEach(function (c, i) { html += '<td' + (i > 0 ? ' class="num"' : '') + '>' + c + '</td>'; });
+      html += '</tr>';
+    });
+    html += '</tbody>';
+    if (footer) {
+      html += '<tfoot><tr>';
+      footer.forEach(function (c, i) { html += '<td' + (i > 0 ? ' class="num"' : '') + '>' + c + '</td>'; });
+      html += '</tr></tfoot>';
+    }
+    return html + '</table>';
+  }
+  function render() {
+    var input = readInput();
+    var r = window.BenefitCalc.calcAll(input);
+    el.monthsOut.textContent = input.leaveMonths + '개월';
+    el.total.textContent = fmt(r.grandTotal);
+    el.emp.textContent = fmt(r.employeeTotal);
+    el.sup.textContent = fmt(r.supports.total);
+    el.totalSub.textContent = r.uninsured ? '출산급여 + 현금 지원 합계(고용보험 미적용 기준)' : '휴가·휴직 급여 + 현금 지원 합계';
+    var html = '';
+    if (r.birthLeave) {
+      var bl = r.birthLeave;
+      html += table('출산전후휴가 급여 — ' + bl.label, ['구분', '금액'], [
+        ['고용보험 지급분', fmt(bl.gov)],
+        ['회사 지급분(통상임금)', fmt(bl.company)]
+      ], ['합계', fmt(bl.total)]);
+      html += '<p class="bcalc-foot">통상임금 ' + fmt(bl.incomeFull) + ' 기준으로 30일 상한 220만원을 적용했어요. ' + (input.company === 'large' ? '대규모기업은 최초 60일(다태아 75일)을 회사가 직접 지급해요.' : '우선지원대상기업은 90일 전부를 고용보험이 지급하고, 상한을 넘는 차액만 회사가 채워요.') + '</p>';
+    } else {
+      html += '<h3>출산전후휴가 급여</h3><p>고용보험 미적용을 골라 휴가·휴직 급여 대신 출산급여 150만원으로 계산했어요.</p>';
+    }
+    if (r.parental.rows.length) {
+      var rows = r.parental.rows.map(function (row) { return [row.month + '개월', row.basis, fmt(row.amount)]; });
+      html += table('육아휴직 급여 — 월별', ['구간', '계산 기준', '금액'], rows, ['합계', '', fmt(r.parental.total)]);
+    }
+    if (r.spouse > 0) {
+      html += '<h3>배우자 출산휴가 급여</h3><p>' + fmt(r.spouse) + ' — 20일분, 통상임금 100%에 2026년 상한 1,684,210원을 적용했어요.</p>';
+    }
+    var supportRows = r.supports.items.map(function (item) { return [item.name, item.note, fmt(item.amount)]; });
+    html += table('현금 지원금 — 출생부터 24개월', ['지원금', '기준', '금액'], supportRows, ['합계', '', fmt(r.supports.total)]);
+    el.tables.innerHTML = html;
+  }
+  function reset() {
+    el.income.value = DEFAULTS.income;
+    el.months.value = DEFAULTS.months;
+    el.leaveType.value = DEFAULTS.leaveType;
+    el.region.value = DEFAULTS.region;
+    el.order.value = String(DEFAULTS.order);
+    el.sixSix.checked = false;
+    el.single.checked = false;
+    el.spouse.checked = false;
+    el.uninsured.checked = false;
+    var radios = document.querySelectorAll('input[name="bc-company"]');
+    for (var i = 0; i < radios.length; i++) radios[i].checked = radios[i].value === DEFAULTS.company;
+    render();
+  }
+  [el.income, el.months, el.leaveType, el.region, el.order, el.sixSix, el.single, el.spouse, el.uninsured].forEach(function (node) {
+    node.addEventListener('input', render);
+    node.addEventListener('change', render);
+  });
+  var radios2 = document.querySelectorAll('input[name="bc-company"]');
+  for (var j = 0; j < radios2.length; j++) radios2[j].addEventListener('change', render);
+  el.reset.addEventListener('click', reset);
+  el.months.addEventListener('input', function () { el.monthsOut.textContent = el.months.value + '개월'; });
+  render();
+  window.__bcalcRender = render;
+})();
+</script>

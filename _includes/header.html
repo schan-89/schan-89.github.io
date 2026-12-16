@@ -13,6 +13,7 @@
       <a href="{{ '/' | relative_url }}"{% if page.url == "/" %} class="active" aria-current="page"{% endif %}>홈</a>
       <a href="{{ '/categories/' | relative_url }}"{% if page.url contains "/categor" %} class="active" aria-current="page"{% endif %}>카테고리</a>
       <a href="{{ '/tags/' | relative_url }}"{% if page.url contains "/tags" %} class="active" aria-current="page"{% endif %}>태그</a>
+      <a href="{{ '/tools/parental-benefit-calculator/' | relative_url }}"{% if page.url contains "/tools" %} class="active" aria-current="page"{% endif %}>계산기</a>
       <a href="{{ '/about/' | relative_url }}"{% if page.url contains "/about" %} class="active" aria-current="page"{% endif %}>소개</a>
       <a href="{{ '/contact/' | relative_url }}"{% if page.url contains "/contact" %} class="active" aria-current="page"{% endif %}>문의</a>
     </nav>
