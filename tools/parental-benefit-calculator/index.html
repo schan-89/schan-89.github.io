@@ -71,7 +71,7 @@ main_class: container
 <div id="bc-result" aria-live="polite">
 <div class="bcalc-summary">
 <div class="bcalc-sum is-main"><span class="bcalc-sum-k">총 예상 수령액</span><span class="bcalc-sum-v" id="bc-total">-</span><span class="bcalc-sum-s" id="bc-total-sub">휴가·휴직 급여 + 현금 지원 합계</span></div>
-<div class="bcalc-sum"><span class="bcalc-sum-k">휴가·휴직 급여</span><span class="bcalc-sum-v" id="bc-emp">-</span><span class="bcalc-sum-s">회사 + 고용보험에서 받는 급여</span></div>
+<div class="bcalc-sum"><span class="bcalc-sum-k" id="bc-emp-label">휴가·휴직 급여</span><span class="bcalc-sum-v" id="bc-emp">-</span><span class="bcalc-sum-s" id="bc-emp-sub">회사 + 고용보험에서 받는 급여</span></div>
 <div class="bcalc-sum"><span class="bcalc-sum-k">현금 지원금(0~24개월)</span><span class="bcalc-sum-v" id="bc-sup">-</span><span class="bcalc-sum-s">첫만남이용권·부모급여·아동수당 등</span></div>
 </div>
 <div class="bcalc-tables"></div>
@@ -142,6 +142,8 @@ main_class: container
     total: document.getElementById('bc-total'),
     totalSub: document.getElementById('bc-total-sub'),
     emp: document.getElementById('bc-emp'),
+    empLabel: document.getElementById('bc-emp-label'),
+    empSub: document.getElementById('bc-emp-sub'),
     sup: document.getElementById('bc-sup'),
     tables: root.querySelector('.bcalc-tables')
   };
@@ -191,7 +193,15 @@ main_class: container
     var r = window.BenefitCalc.calcAll(input);
     el.monthsOut.textContent = input.leaveMonths + '개월';
     el.total.textContent = fmt(r.grandTotal);
-    el.emp.textContent = fmt(r.employeeTotal);
+    if (r.uninsured) {
+      el.empLabel.textContent = '출산급여(고용보험 미적용)';
+      el.empSub.textContent = '총 150만원(월 50만원 × 3개월분)';
+      el.emp.textContent = fmt(150);
+    } else {
+      el.empLabel.textContent = '휴가·휴직 급여';
+      el.empSub.textContent = '회사 + 고용보험에서 받는 급여';
+      el.emp.textContent = fmt(r.employeeTotal);
+    }
     el.sup.textContent = fmt(r.supports.total);
     el.totalSub.textContent = r.uninsured ? '출산급여 + 현금 지원 합계(고용보험 미적용 기준)' : '휴가·휴직 급여 + 현금 지원 합계';
     var html = '';

@@ -119,7 +119,7 @@
       key: 'childAllowance',
       name: '아동수당(0~23개월)',
       amount: Math.round(monthly * CAPS.childAllowance.months * 100) / 100,
-      note: '월 ' + monthly + '만원 × 24개월' + (region === 'metro' ? ' (수도권)' : ' (비수도권 +5,000원)')
+      note: (region === 'metro' ? '월 10만원 × 24개월(수도권)' : '월 10만 5,000원 × 24개월(비수도권 +5,000원)')
     });
     if (region === 'wonju') {
       items.push({
