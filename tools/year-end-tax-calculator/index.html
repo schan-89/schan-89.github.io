@@ -290,8 +290,12 @@ main_class: container
     prepaidWrap: document.getElementById('ye-prepaid-wrap')
   };
 
-  function money(v) { return Math.round(v * 10000).toLocaleString('ko-KR') + '원'; }
-  function moneyMan(v) { return Math.round(v).toLocaleString('ko-KR') + '만원'; }
+  function comma(n) {
+    var s = String(Math.round(n));
+    return s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  function money(v) { return comma(v * 10000) + '원'; }
+  function moneyMan(v) { return comma(v) + '만원'; }
   function pct(v) { var n = Math.round(v * 1000) / 1000; return (n % 1 === 0 ? n.toFixed(0) : String(n)) + '%'; }
 
   function readInput() {
