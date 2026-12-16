@@ -48,8 +48,8 @@ description: "육아휴직 사업주 지원금은 대체인력 고용 시 월 �
 
 - 직원이 실제로 받는 육아휴직 급여가 궁금하다면 [2026 출산·육아휴직 급여 모의 계산기](/tools/parental-benefit-calculator/)에 통상임금을 넣어 확인할 수 있어요. 회사가 받는 지원금과는 별개입니다.
 
-- [2026 육아휴직급여](https://schan-89.github.io/2026/12/11/parental-leave-benefit-2026/)
-- [2026 출산전후휴가 급여](https://schan-89.github.io/2026/12/14/birth-leave-benefit-2026/)
+- [2026 육아휴직급여](/2026/12/11/parental-leave-benefit-2026/)
+- [2026 출산전후휴가 급여](/2026/12/14/birth-leave-benefit-2026/)
 
 ## 출처와 기준일
 

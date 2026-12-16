@@ -49,8 +49,8 @@ description: "어린이집 입소대기는 아이사랑 포털에서 신청합�
 
 ## 관련 글
 
-- [2026 원주 출산·육아 지원금](https://schan-89.github.io/2026/12/11/birth-childcare-subsidy-2026/)
-- [2026 육아휴직급여](https://schan-89.github.io/2026/12/11/parental-leave-benefit-2026/)
+- [2026 원주 출산·육아 지원금](/2026/12/11/birth-childcare-subsidy-2026/)
+- [2026 육아휴직급여](/2026/12/11/parental-leave-benefit-2026/)
 
 ## 출처와 기준일
 

@@ -49,8 +49,8 @@ description: "신생아 특례대출은 구입 최대 4억원, 전세 최대 2.4
 
 ## 관련 글
 
-- [2026 원주 출산·육아 지원금](https://schan-89.github.io/2026/12/11/birth-childcare-subsidy-2026/)
-- [2026 출산 연말정산](https://schan-89.github.io/2026/12/11/year-end-tax-birth-medical-2026/)
+- [2026 원주 출산·육아 지원금](/2026/12/11/birth-childcare-subsidy-2026/)
+- [2026 출산 연말정산](/2026/12/11/year-end-tax-birth-medical-2026/)
 
 ## 출처와 기준일
 

@@ -54,8 +54,8 @@ description: "고용보험 미적용자 출산급여는 총 150만원입니다. 
 
 - 프리랜서 기준으로 출산급여와 첫만남이용권·부모급여를 함께 계산하려면 [2026 출산·육아휴직 급여 모의 계산기](/tools/parental-benefit-calculator/)에서 '고용보험 미적용'을 골라 보세요.
 
-- [2026 출산전후휴가 급여](https://schan-89.github.io/2026/12/14/birth-leave-benefit-2026/)
-- [2026 육아휴직급여](https://schan-89.github.io/2026/12/11/parental-leave-benefit-2026/)
+- [2026 출산전후휴가 급여](/2026/12/14/birth-leave-benefit-2026/)
+- [2026 육아휴직급여](/2026/12/11/parental-leave-benefit-2026/)
 
 ## 출처와 기준일
 
