@@ -122,7 +122,7 @@ main_class: container
 </ul>
 <p class="bcalc-note">기준일 2026-12-16. 이 계산기는 제도 안내용이며 법률·세무 자문이 아니에요. 실제 지급 여부와 금액은 관할 고용센터와 지자체의 결정이 기준이에요. 문의는 고용노동부 고객상담센터 1350, 보건복지상담센터 129예요.</p>
 
-<script src="{{ '/assets/js/benefit-calc.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/benefit-calc.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}"></script>
 <script>
 (function () {
   var root = document.querySelector('.bcalc');
