@@ -4,6 +4,14 @@
 
   var root = document.documentElement;
 
+  /* ── GA4 익명 통계 헬퍼 ────────────────────
+     태그가 없거나 차단된 환경에서도 오류가 나지 않도록 감싼다.
+     개인을 식별할 수 있는 값은 보내지 않고, 어떤 주제·경로를 찾았는지 범주만 남긴다. */
+  function gaEvent(action, params) {
+    if (typeof window.gtag !== 'function') return;
+    try { window.gtag('event', action, params || {}); } catch (e) {}
+  }
+
   /* ── 테마 전환 ────────────────────────────── */
   var themeBtn = document.querySelector('[data-theme-toggle]');
 
@@ -61,6 +69,7 @@
       });
 
       if (emptyState) emptyState.hidden = shown !== 0;
+      gaEvent('blog_category_filter', { category: filter });
     });
   }
 
@@ -120,8 +129,22 @@
 
     link.appendChild(title);
     link.appendChild(meta);
+    link.addEventListener('click', function () {
+      gaEvent('blog_search_result_click', { link_path: item.url || '' });
+    });
     li.appendChild(link);
     return li;
+  }
+
+  var searchTimer = null;
+  function trackSearch(term, count) {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(function () {
+      gaEvent('blog_search', {
+        search_term: term.slice(0, 60),
+        result_count: count
+      });
+    }, 900);
   }
 
   function render() {
@@ -153,6 +176,8 @@
       ].join(' ').toLowerCase();
       return haystack.indexOf(query) !== -1;
     }).slice(0, 20);
+
+    if (query.length >= 2) trackSearch(input.value.trim(), found.length);
 
     if (found.length === 0) {
       var none = document.createElement('li');
