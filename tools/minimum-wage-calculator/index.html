@@ -1,0 +1,79 @@
+---
+layout: page
+title: "2027 최저임금·주휴수당 계산기"
+description: "2027년 최저시급 10,700원과 2026년 10,320원 기준으로 주 소정근로시간을 넣으면 주휴수당, 주급, 월 환산액과 최저임금 미달 여부를 바로 계산합니다."
+permalink: /tools/minimum-wage-calculator/
+eyebrow: 무료 계산기
+main_class: container
+---
+<div class="bcalc">
+<p class="bcalc-lead">시급만 보고 계약하면 주휴수당을 놓치기 쉬워요. 적용 연도와 1주 소정근로시간, 내 시급을 넣으면 주휴수당과 주급, 월 환산액을 계산하고 최저임금에 못 미치는지도 알려 드려요.</p>
+<div class="bcalc-flag"><span>기준일 2026-12-18</span><span>2027년 시간급 10,700원·2026년 10,320원</span><span>모의 계산이며 실제 임금은 근로계약과 개근 여부에 따라 달라져요</span></div>
+<section class="bcalc-card" aria-label="계산 조건 입력">
+<div class="bcalc-grid">
+<div class="bcalc-field">
+<label for="mw-year">적용 연도</label>
+<select id="mw-year">
+<option value="10700" selected>2027년 (시급 10,700원)</option>
+<option value="10320">2026년 (시급 10,320원)</option>
+</select>
+</div>
+<div class="bcalc-field">
+<label for="mw-hours">1주 소정근로시간</label>
+<input type="number" id="mw-hours" value="40" min="1" max="52" step="1" inputmode="numeric">
+<p class="bcalc-hint">근로계약서에 적힌 1주 근무시간이에요. 연장근로 시간은 빼고 넣어 주세요.</p>
+</div>
+<div class="bcalc-field">
+<label for="mw-wage">내 시급(원)</label>
+<input type="number" id="mw-wage" value="10700" min="0" step="10" inputmode="numeric">
+<p class="bcalc-hint">주휴수당을 따로 받는 경우의 기본 시급이에요. 연도를 바꾸면 최저시급으로 자동 입력돼요.</p>
+</div>
+<div class="bcalc-field">
+<label for="mw-attend">그 주 개근 여부</label>
+<select id="mw-attend">
+<option value="1" selected>개근했어요</option>
+<option value="0">결근이 있어요</option>
+</select>
+<p class="bcalc-hint">주휴수당은 1주 15시간 이상 근무하고 개근했을 때 생겨요.</p>
+</div>
+</div>
+</section>
+<section class="bcalc-card" aria-label="계산 결과">
+<h2>계산 결과</h2>
+<ul>
+<li>주휴시간: <strong id="mw-holiday-hours">-</strong></li>
+<li>주휴수당: <strong id="mw-holiday-pay">-</strong></li>
+<li>1주 임금(주휴 포함): <strong id="mw-weekly">-</strong></li>
+<li>월 환산액(세전): <strong id="mw-monthly">-</strong></li>
+<li>최저임금 판정: <strong id="mw-verdict">-</strong></li>
+</ul>
+<p class="bcalc-hint">월 환산액은 주 40시간이면 공식 월 209시간 기준과 같아지도록 반올림한 모의 값이에요. 연장·야간·휴일근로수당은 최저임금 산입 임금이 아니어서 계산에 넣지 않았어요.</p>
+</section>
+<h2>이렇게 계산해요</h2>
+<p>주휴시간은 1주 소정근로시간을 40으로 나눈 뒤 8을 곱해 구하고, 40시간을 넘게 일해도 주휴시간은 8시간이 상한이에요. 예를 들어 2027년에 주 20시간 일하면 주휴시간 4시간, 주휴수당 42,800원, 1주 임금은 256,800원이 최소 기준입니다. 자세한 기준과 수습 감액 조건은 <a href="/2026/12/18/minimum-wage-2027/">2027 최저임금 글</a>에서 확인하세요.</p>
+<ul class="bcalc-related">
+<li><a href="/2026/12/18/minimum-wage-2027/">2027 최저임금 시급 10,700원, 월급 223만6,300원과 주휴수당</a></li>
+<li><a href="/tools/">무료 계산기 모음</a></li>
+</ul>
+<p>출처: 고용노동부 보도자료 「2027년도 적용 최저임금 시간급 10,700원」, 최저임금위원회 연도별 최저임금 결정현황. 기준일 2026년 12월 18일.</p>
+</div>
+<script>
+(function(){
+var fmt=function(n){return Math.round(n).toLocaleString('ko-KR')+'원';};
+var year=document.getElementById('mw-year'),hours=document.getElementById('mw-hours'),wage=document.getElementById('mw-wage'),attend=document.getElementById('mw-attend');
+function calc(){
+var min=parseFloat(year.value),h=Math.min(52,Math.max(0,parseFloat(hours.value)||0)),w=Math.max(0,parseFloat(wage.value)||0);
+var hh=(h>=15&&attend.value==='1')?Math.min(8,h/40*8):0;
+var hp=hh*w,weekly=h*w+hp;
+var monthlyHours=Math.round((h+hh)*4.345);
+document.getElementById('mw-holiday-hours').textContent=hh.toFixed(1).replace(/\.0$/,'')+'시간';
+document.getElementById('mw-holiday-pay').textContent=fmt(hp);
+document.getElementById('mw-weekly').textContent=fmt(weekly);
+document.getElementById('mw-monthly').textContent=fmt(monthlyHours*w)+' ('+monthlyHours+'시간 기준)';
+document.getElementById('mw-verdict').textContent=w>=min?'시급 기준 충족':'시급 '+(min-w).toLocaleString('ko-KR')+'원 미달';
+}
+year.addEventListener('change',function(){wage.value=year.value;calc();});
+[hours,wage,attend].forEach(function(el){el.addEventListener('input',calc);el.addEventListener('change',calc);});
+calc();
+})();
+</script>
