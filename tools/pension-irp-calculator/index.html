@@ -1,0 +1,90 @@
+---
+layout: page
+title: "연금저축·IRP 세액공제 계산기"
+description: "2026년 귀속 기준 연금저축 연 600만원, IRP 등 퇴직연금 합산 연 900만원 한도와 총급여 5,500만원 기준 공제율 15%·12%로 세액공제액과 한도까지 부족분을 바로 계산합니다."
+permalink: /tools/pension-irp-calculator/
+eyebrow: 무료 계산기
+main_class: container
+---
+<div class="bcalc">
+<p class="bcalc-lead">연금저축에 900만원을 몰아 넣으면 300만원은 공제에서 빠집니다. 올해 넣은 연금저축과 IRP 금액을 나눠 넣으면 공제 대상 금액, 돌려받는 세액, 한도까지 얼마를 어디에 더 넣어야 하는지 바로 알려 드려요.</p>
+<div class="bcalc-flag"><span>기준일 2026-12-24</span><span>2026년 귀속: 연금저축 600만원·합산 900만원 한도</span><span>2026년분은 12월 31일까지 입금 완료분</span></div>
+<section class="bcalc-card" aria-label="계산 조건 입력">
+<div class="bcalc-grid">
+<div class="bcalc-field">
+<label for="pi-pension">올해 연금저축 납입액(원)</label>
+<input type="number" id="pi-pension" value="6000000" min="0" step="10000" inputmode="numeric">
+<p class="bcalc-hint">연금저축펀드·보험·신탁을 모두 합친 금액이에요. 공제 한도는 연 600만원입니다.</p>
+</div>
+<div class="bcalc-field">
+<label for="pi-retire">올해 퇴직연금 납입액(원)</label>
+<input type="number" id="pi-retire" value="0" min="0" step="10000" inputmode="numeric">
+<p class="bcalc-hint">IRP와 DC형 본인 추가납입액만 넣어 주세요. 회사가 넣은 DC형 부담금은 공제 대상이 아니에요.</p>
+</div>
+<div class="bcalc-field">
+<label for="pi-income">소득 구간</label>
+<select id="pi-income">
+<option value="0.15" selected>총급여 5,500만원 이하 (공제율 15%)</option>
+<option value="0.12">총급여 5,500만원 초과 (공제율 12%)</option>
+</select>
+<p class="bcalc-hint">근로소득만 있는 경우 기준이에요. 다른 종합소득이 있으면 종합소득금액 4,500만원 이하인지로 갈립니다.</p>
+</div>
+<div class="bcalc-field">
+<label for="pi-isa">ISA 만기 전환금액(원)</label>
+<input type="number" id="pi-isa" value="0" min="0" step="10000" inputmode="numeric">
+<p class="bcalc-hint">올해 ISA 만기 잔액을 연금계좌로 옮긴 금액이에요. 위 납입액에 이미 포함된 금액으로 넣어 주세요. 전환금액의 10%(최대 300만원)만큼 그해 한도가 늘어납니다.</p>
+</div>
+</div>
+</section>
+<section class="bcalc-card" aria-label="계산 결과">
+<h2>계산 결과</h2>
+<ul>
+<li>공제 대상 납입액: <strong id="pi-eligible">-</strong></li>
+<li>한도를 넘어 공제에서 빠지는 금액: <strong id="pi-excluded">-</strong></li>
+<li>소득세 세액공제: <strong id="pi-credit">-</strong></li>
+<li>지방소득세까지 포함한 절세액: <strong id="pi-total">-</strong></li>
+<li>한도까지 부족분: <strong id="pi-shortfall">-</strong></li>
+<li>부족분을 채우면 늘어나는 절세액(지방소득세 포함): <strong id="pi-gain">-</strong></li>
+</ul>
+<p class="bcalc-hint" id="pi-guide">-</p>
+<p class="bcalc-hint">세액공제는 낼 세금(산출세액)이 있어야 그만큼만 효과가 있어요. 산출세액이 공제액보다 적으면 실제 환급은 그만큼 줄어듭니다. 중도 해지하면 공제받은 금액에 기타소득세가 붙을 수 있으니, 넣기 전에 해지 조건도 확인하세요.</p>
+</section>
+<h2>이렇게 계산해요</h2>
+<p>먼저 연금저축 납입액을 600만원에서 자르고, 그 금액에 퇴직연금 납입액을 더해 다시 900만원에서 자른 금액이 공제 대상입니다. ISA 만기 전환이 있으면 전환금액의 10%와 300만원 중 적은 금액만큼 한도가 그해만 늘어납니다. 예를 들어 연금저축 600만원만 넣고 총급여가 5,500만원 이하라면 공제 대상 600만원에 15%를 곱한 90만원, 지방소득세까지 합쳐 99만원이 줄어요. 여기에 IRP로 300만원을 더 채우면 49만 5,000원이 더 늘어 최대 148만 5,000원이 됩니다. 총급여가 5,500만원을 넘으면 같은 900만원이라도 13.2% 기준 118만 8,000원이 최대예요.</p>
+<p>2026년 귀속으로 인정받으려면 2026년 12월 31일까지 계좌에 입금이 완료돼야 합니다. 금융회사마다 연말 입금 마감 시각이 다를 수 있어 마지막 날 밤 이체에 맡기지 않는 편이 안전해요. 이 계산기는 2026년 귀속 기준이며, 2027년 납입분부터 달라지는 내용이 있으면 확정 안내를 확인한 뒤 반영합니다.</p>
+<ul class="bcalc-related">
+<li><a href="/2026/12/11/pension-irp-tax-credit-2026/">2026 연금저축·IRP 세액공제｜합산 900만원, 12월 31일 납입</a></li>
+<li><a href="/tools/year-end-tax-calculator/">2026 연말정산 모의 계산기</a></li>
+<li><a href="/tools/">무료 계산기 모음</a></li>
+</ul>
+<p>출처: 국세청 「연금계좌 세액공제」 안내, 소득세법 제59조의3(연금계좌세액공제). 기준일 2026년 12월 24일.</p>
+</div>
+<script>
+(function(){
+var fmt=function(n){return Math.round(n).toLocaleString('ko-KR')+'원';};
+var pension=document.getElementById('pi-pension'),retire=document.getElementById('pi-retire'),income=document.getElementById('pi-income'),isa=document.getElementById('pi-isa');
+function calc(){
+var p=Math.max(0,parseFloat(pension.value)||0),r=Math.max(0,parseFloat(retire.value)||0),rate=parseFloat(income.value),conv=Math.max(0,parseFloat(isa.value)||0);
+var addl=Math.min(Math.min(conv,p+r)*0.1,3000000);
+var base=Math.min(Math.min(p,6000000)+r,9000000);
+var eligible=Math.min(p+r,base+addl);
+var cap=9000000+addl;
+var shortfall=Math.max(0,cap-eligible);
+var pensionRoom=Math.max(0,6000000-p);
+document.getElementById('pi-eligible').textContent=fmt(eligible)+(addl>0?' (ISA 추가 한도 '+fmt(addl)+' 포함, 한도 '+fmt(cap)+')':'');
+document.getElementById('pi-excluded').textContent=fmt(Math.max(0,p+r-eligible));
+document.getElementById('pi-credit').textContent=fmt(eligible*rate);
+document.getElementById('pi-total').textContent=fmt(eligible*rate*1.1);
+document.getElementById('pi-shortfall').textContent=fmt(shortfall);
+document.getElementById('pi-gain').textContent=fmt(shortfall*rate*1.1);
+var guide;
+if(shortfall<=0){guide='한도를 다 채웠어요. 더 넣어도 올해 세액공제는 늘지 않습니다.';}
+else if(pensionRoom>=shortfall){guide='부족분은 연금저축이나 IRP 중 편한 쪽에 넣으면 돼요. 연금저축 여유는 '+fmt(pensionRoom)+'입니다.';}
+else if(pensionRoom>0){guide='부족분 중 연금저축에는 최대 '+fmt(pensionRoom)+'까지만 공제가 되고, 나머지 '+fmt(shortfall-pensionRoom)+'은 IRP 등 퇴직연금계좌에 넣어야 공제됩니다.';}
+else{guide='연금저축 한도 600만원은 이미 찼어요. 부족분은 IRP 등 퇴직연금계좌에 넣어야 공제됩니다.';}
+document.getElementById('pi-guide').textContent=guide;
+}
+[pension,retire,income,isa].forEach(function(el){el.addEventListener('input',calc);el.addEventListener('change',calc);});
+calc();
+})();
+</script>

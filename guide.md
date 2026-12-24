@@ -28,7 +28,7 @@ eyebrow: GUIDE
 - [연말정산 간소화 서비스](/2026/12/20/year-end-tax-simplified-2027/) — 자료 조회부터 제출까지
 - [연말정산 계산기](/tools/year-end-tax-calculator/)
 - [신용카드·체크카드 소득공제](/2026/12/11/credit-card-deduction-2026/) · [월세 세액공제](/2026/12/11/monthly-rent-tax-credit-2026/)
-- [연금저축·IRP 세액공제](/2026/12/11/pension-irp-tax-credit-2026/) · [부양가족 공제](/2026/12/11/dependent-deduction-2026/)
+- [연금저축·IRP 세액공제](/2026/12/11/pension-irp-tax-credit-2026/) · [연금저축·IRP 계산기](/tools/pension-irp-calculator/) · [부양가족 공제](/2026/12/11/dependent-deduction-2026/)
 - [연말정산 전체 흐름](/2026/12/17/year-end-tax-2026/) · [교육비 세액공제](/2026/12/11/education-tax-credit-2026/) · [보험료 세액공제](/2026/12/13/insurance-tax-credit-2026/)
 - [기부금 세액공제](/2026/12/11/donation-tax-credit-2026/) · [주택담보대출 이자공제 최대 2,000만원](/2026/12/11/mortgage-interest-deduction-2026/)
 - [주택청약 소득공제](/2026/12/11/housing-subscription-deduction-2026/) · [결혼세액공제 최대 100만원](/2026/12/12/marriage-tax-credit-2026/)
@@ -64,7 +64,7 @@ eyebrow: GUIDE
 - [2027년 공휴일 72일·대체공휴일 7일](/2026/12/24/public-holidays-2027/) — 연차 계획은 대체공휴일부터
 - [자동차세 연납 2027](/2026/12/14/car-tax-annual-payment-2027/) · [2027 건강보험료율](/2026/12/18/health-insurance-rate-2027/) · [2027 국민연금 보험료율](/2026/12/14/national-pension-rate-2027/)
 
-- [계산기 모음](/tools/) — 최저임금·주휴수당, 고향사랑기부, 연말정산, 부모급여
+- [계산기 모음](/tools/) — 최저임금·주휴수당, 고향사랑기부, 연금저축·IRP, 연말정산, 부모급여
 
 ## 이 블로그를 쓰는 원칙
 숫자와 기한은 정부 부처와 공공 사이트의 공식 안내로 확인하고, 글마다 기준일과 출처를 답니다. 제도가 바뀌면 글도 고치고, 무엇이 언제 바뀌었는지 남깁니다. 자세한 원칙은 [소개](/about/)에, 잘못된 내용을 찾으셨다면 [문의](/contact/)로 알려 주세요.
