@@ -22,12 +22,19 @@ eyebrow: GUIDE
 - [고용보험 미적용자 출산급여 총 150만원](/2026/12/15/uninsured-maternity-benefit-2026/) — 프리랜서·1인 사업자, 출산 후 1년 안에 신청
 - [신생아 특례대출 구입 4억·전세 2.4억](/2026/12/15/newborn-special-loan-2026/) — 소득보다 순자산 기준에서 갈리는 경우가 많습니다
 - [한부모 아동양육비 월 23만원](/2026/12/22/single-parent-childcare-2026/) — 중위소득 65% 기준과 신청 순서
+- [자녀장려금](/2026/12/11/child-incentive-2026/) · [출산 연말정산 조리원비 200만원](/2026/12/11/year-end-tax-birth-medical-2026/)
 
 ## 연말정산·세금
 - [연말정산 간소화 서비스](/2026/12/20/year-end-tax-simplified-2027/) — 자료 조회부터 제출까지
 - [연말정산 계산기](/tools/year-end-tax-calculator/)
 - [신용카드·체크카드 소득공제](/2026/12/11/credit-card-deduction-2026/) · [월세 세액공제](/2026/12/11/monthly-rent-tax-credit-2026/)
 - [연금저축·IRP 세액공제](/2026/12/11/pension-irp-tax-credit-2026/) · [부양가족 공제](/2026/12/11/dependent-deduction-2026/)
+- [연말정산 전체 흐름](/2026/12/17/year-end-tax-2026/) · [교육비 세액공제](/2026/12/11/education-tax-credit-2026/) · [보험료 세액공제](/2026/12/13/insurance-tax-credit-2026/)
+- [기부금 세액공제](/2026/12/11/donation-tax-credit-2026/) · [주택담보대출 이자공제 최대 2,000만원](/2026/12/11/mortgage-interest-deduction-2026/)
+- [주택청약 소득공제](/2026/12/11/housing-subscription-deduction-2026/) · [결혼세액공제 최대 100만원](/2026/12/12/marriage-tax-credit-2026/)
+- [노란우산공제](/2026/12/16/yellow-umbrella-deduction-2026/) · [종합소득세 5월 31일 마감](/2026/12/23/comprehensive-income-tax/)
+- [상속세 공제 10억원부터](/2026/12/24/inheritance-tax-2026/) · [해외직구 관부가세 면세 150달러](/2026/12/24/overseas-direct-purchase-customs/)
+- [부가가치세 신고](/2026/12/14/vat-return-2027/)
 
 ## 생활비·주거 지원
 - [청년월세지원](/2026/12/21/youth-rent-support-2026/) · [주거급여](/2026/12/13/housing-benefit-2026/)
@@ -35,19 +42,28 @@ eyebrow: GUIDE
 - [전세보증 보증료 지원](/2026/12/21/jeonse-guarantee-fee-support/)
 - [장애인연금 월 최대 43만9,700원](/2026/12/22/disability-pension-2026/) — 기초급여와 부가급여를 나눠 계산
 - [상병수당 하루 49,540원](/2026/12/19/sickness-benefit-pilot-2026/) — 원주 등 8개 지역, 대기 7일 제외
+- [생계급여 1인 최대 82만556원](/2026/12/23/livelihood-benefit-2026/) — 중위소득 32% 기준, 소득인정액과의 차액
+- [기초연금](/2026/12/11/basic-pension-2026/) · [근로장려금](/2026/12/11/earned-income-tax-credit-2026/) · [청년도약계좌](/2026/12/11/youth-leap-account-2026/)
+- [건강보험 피부양자 소득 2,000만원·재산 5.4억원 기준](/2026/12/23/health-insurance-dependent/)
 
 ## 일·사업이 흔들릴 때
 - [육아휴직 사업주 지원금](/2026/12/15/employer-parental-leave-subsidy-2026/) — 대체인력 월 최대 140만원, 회사가 받는 돈
 - [희망리턴패키지 점포철거비 최대 600만원](/2026/12/20/hope-return-package-2026/) — 폐업·폐업예정 소상공인 조건
 - [실업급여 하루 66,048~68,100원](/2026/12/11/unemployment-benefit-2026/) · [국민취업지원제도 월 60만원×6개월](/2026/12/11/employment-support-2026/)
+- [2027 최저임금 시급 10,700원](/2026/12/18/minimum-wage-2027/) — 월급 223만6,300원과 주휴수당
 
 ## 특허·상표·저작권
 - [특허 출원 절차와 비용](/2026/12/11/patent-application-guide-2026/) · [특허 연차료](/2026/12/07/patent-annual-fee/)
 - [상표 등록 비용](/2026/12/11/trademark-registration-cost-guide-2026/) · [상표 갱신등록](/2026/12/16/trademark-renewal-registration-2026/)
 - [저작권 등록 비용](/2026/12/21/copyright-registration-cost/)
 - [특허 우선심사 신청료 20만원](/2026/12/22/patent-priority-examination/) — 대상과 신청 순서, 실용신안은 10만원
+- [디자인등록 비용](/2026/12/13/design-registration-cost-2026/)
 
 ## 계산기
+## 2027년 일정·요율
+- [2027년 공휴일 72일·대체공휴일 7일](/2026/12/24/public-holidays-2027/) — 연차 계획은 대체공휴일부터
+- [자동차세 연납 2027](/2026/12/14/car-tax-annual-payment-2027/) · [2027 건강보험료율](/2026/12/18/health-insurance-rate-2027/) · [2027 국민연금 보험료율](/2026/12/14/national-pension-rate-2027/)
+
 - [계산기 모음](/tools/) — 최저임금·주휴수당, 고향사랑기부, 연말정산, 부모급여
 
 ## 이 블로그를 쓰는 원칙
