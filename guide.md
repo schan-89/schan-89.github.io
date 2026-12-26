@@ -34,6 +34,9 @@ eyebrow: GUIDE
 - [주택청약 소득공제](/2026/12/11/housing-subscription-deduction-2026/) · [결혼세액공제 최대 100만원](/2026/12/12/marriage-tax-credit-2026/)
 - [노란우산공제](/2026/12/16/yellow-umbrella-deduction-2026/) · [종합소득세 5월 31일 마감](/2026/12/23/comprehensive-income-tax/)
 - [상속세 공제 10억원부터](/2026/12/24/inheritance-tax-2026/) · [해외직구 관부가세 면세 150달러](/2026/12/24/overseas-direct-purchase-customs/)
+- [재산세 7월·9월 두 번 내는 이유](/2026/12/25/property-tax/) — 6월 1일 소유자 기준
+- [주택 취득세 6억원이면 660만원](/2026/12/26/acquisition-tax-house/) — 6억~9억 구간 세율 직접 계산
+- [증여세 배우자 6억원·자녀 5천만원](/2026/12/25/gift-tax/) — 10년 합산과 3개월 신고 기한
 - [부가가치세 신고](/2026/12/14/vat-return-2027/)
 
 ## 생활비·주거 지원
@@ -43,6 +46,8 @@ eyebrow: GUIDE
 - [장애인연금 월 최대 43만9,700원](/2026/12/22/disability-pension-2026/) — 기초급여와 부가급여를 나눠 계산
 - [상병수당 하루 49,540원](/2026/12/19/sickness-benefit-pilot-2026/) — 원주 등 8개 지역, 대기 7일 제외
 - [생계급여 1인 최대 82만556원](/2026/12/23/livelihood-benefit-2026/) — 중위소득 32% 기준, 소득인정액과의 차액
+- [의료급여 1인 기준 102만5,695원](/2026/12/25/medical-benefit-2026/) — 중위소득 40%와 신청 순서
+- [교육급여 초50만2천·고86만원 바우처](/2026/12/26/education-benefit-2026/) — 중위소득 50%, 가구원 수별 기준
 - [기초연금](/2026/12/11/basic-pension-2026/) · [근로장려금](/2026/12/11/earned-income-tax-credit-2026/) · [청년도약계좌](/2026/12/11/youth-leap-account-2026/)
 - [건강보험 피부양자 소득 2,000만원·재산 5.4억원 기준](/2026/12/23/health-insurance-dependent/)
 
@@ -62,7 +67,7 @@ eyebrow: GUIDE
 ## 계산기
 ## 2027년 일정·요율
 - [2027년 공휴일 72일·대체공휴일 7일](/2026/12/24/public-holidays-2027/) — 연차 계획은 대체공휴일부터
-- [자동차세 연납 2027](/2026/12/14/car-tax-annual-payment-2027/) · [자동차세 연납 계산기](/tools/car-tax-calculator/) · [2027 건강보험료율](/2026/12/18/health-insurance-rate-2027/) · [2027 국민연금 보험료율](/2026/12/14/national-pension-rate-2027/)
+- [자동차세 연납 2027](/2026/12/14/car-tax-annual-payment-2027/) · [자동차세 연납 계산기](/tools/car-tax-calculator/) · [2027 건강보험료율](/2026/12/18/health-insurance-rate-2027/) · [2027 국민연금 보험료율](/2026/12/14/national-pension-rate-2027/) · [국민연금 수령나이 1969년생부터 65세](/2026/12/26/national-pension-start-age/)
 
 - [계산기 모음](/tools/) — 최저임금·주휴수당, 고향사랑기부, 연금저축·IRP, 자동차세 연납, 연말정산, 부모급여
 
