@@ -71,6 +71,10 @@ eyebrow: GUIDE
 - [국민내일배움카드 5년 300만원](/2026/12/29/naeilbaeum-card/) — 자부담 0~55% 계산, 추가 대상 최대 500만원
 - [2027 청년일자리도약장려금 비수도권 최대 1,800만원](/2026/12/29/youth-job-leap-subsidy/) — 수도권 480만원 신설, 기업 1년 최대 720만원
 
+- [2027 산모신생아 건강관리 첫째 10일 본인부담 47만7천원](/2027/01/01/postpartum-care-voucher/) — 신청 출산 후 60일, 사용 90일
+- [2027 어린이집 보육료 0세반 6% 인상](/2027/01/01/childcare-fee-support/) — 부모급여 차액 38만960원 계산치
+- [노인맞춤돌봄서비스 65세 이상 무료](/2027/01/01/senior-customized-care/) — 월 16시간 미만~40시간 미만
+
 ## 특허·상표·저작권
 - [특허 출원 절차와 비용](/2026/12/11/patent-application-guide-2026/) · [특허 연차료](/2026/12/07/patent-annual-fee/)
 - [상표 등록 비용](/2026/12/11/trademark-registration-cost-guide-2026/) · [상표 갱신등록](/2026/12/16/trademark-renewal-registration-2026/)
